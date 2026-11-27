@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KIBER QUEST — Photoshop World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">K</span><div><b>KIBER QUEST</b><small>PHOTOSHOP WORLD</small></div></div>
+      <div class="stats">
+        <div class="stat"><span class="stat-icon">✦</span><span id="xp">0 XP</span></div>
+        <div class="stat"><span class="stat-icon">◆</span><span id="crystals">0 / 7</span></div>
+        <button id="soundBtn" class="icon-btn" aria-label="Звук">♫</button>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <div class="scene-wrap">
+        <canvas id="game" width="960" height="600" aria-label="Игровая карта академии дизайна"></canvas>
+        <div class="scene-label"><span class="live-dot"></span> АКАДЕМИЯ ДИЗАЙНА <span class="label-divider">/</span> СЕКТОР 01</div>
+        <div id="toast" class="toast" aria-live="polite"></div>
+        <div id="interactHint" class="interact-hint">E / SPACE — взаимодействовать</div>
+        <div class="mobile-controls">
+          <div class="dpad">
+            <button data-dir="up" aria-label="Вверх">▲</button>
+            <div><button data-dir="left" aria-label="Влево">◀</button><button data-dir="down" aria-label="Вниз">▼</button><button data-dir="right" aria-label="Вправо">▶</button></div>
+          </div>
+          <button id="mobileAction" class="action-control">ДЕЙСТВИЕ</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-kicker">ТВОЯ МИССИЯ</div>
+        <h1>Пробуждение<br><em>дизайн-ядра</em></h1>
+        <p class="story">Сбой повредил цифровую академию. Восстанови семь модулей Photoshop и запусти центральное ядро.</p>
+        <div class="progress-block">
+          <div class="progress-head"><span>ПРОГРЕСС МИССИИ</span><b id="progressText">0%</b></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+        <div class="module-list" id="moduleList">
+          <div class="module active"><span class="module-number">01</span><div><b>Удаление фона</b><small>Лаборатория объектов</small></div><span class="module-state">●</span></div>
+          <div class="module locked"><span class="module-number">02</span><div><b>Размытие</b><small>Зона визуальных эффектов</small></div><span class="module-state">⌑</span></div>
+          <div class="module locked"><span class="module-number">03</span><div><b>Слой-маска</b><small>Зал невидимых объектов</small></div><span class="module-state">⌑</span></div>
+          <div class="module locked"><span class="module-number">04</span><div><b>Порядок слоёв</b><small>Башня слоёв</small></div><span class="module-state">⌑</span></div>
+          <div class="module locked"><span class="module-number">05</span><div><b>Внешнее свечение</b><small>Энергетическая лаборатория</small></div><span class="module-state">⌑</span></div>
+          <div class="module locked"><span class="module-number">06</span><div><b>Смарт-объекты</b><small>Мастерская мокапов</small></div><span class="module-state">⌑</span></div>
+          <div class="module locked"><span class="module-number">07</span><div><b>Режимы наложения</b><small>Финальная студия</small></div><span class="module-state">⌑</span></div>
+        </div>
+        <div class="panel-footer"><span class="keycap">WASD</span> или стрелки — движение <span class="keycap">E</span> — действие</div>
+      </aside>
+    </section>
+    <footer class="footer"><span>BUILD 0.1.0</span><span>ПРОТОТИП • СОХРАНЕНИЕ В ЭТОМ БРАУЗЕРЕ НЕ ВКЛЮЧЕНО</span><span>© KIBER QUEST</span></footer>
+  </main>
+
+  <div id="dialog" class="overlay hidden">
+    <div class="dialog-card">
+      <div class="dialog-top"><span id="dialogTag">НАСТАВНИК</span><button class="close-btn" id="closeDialog">×</button></div>
+      <div class="dialog-content">
+        <div class="avatar" id="dialogAvatar">N</div>
+        <div><h2 id="dialogTitle">Привет, дизайнер!</h2><p id="dialogText"></p></div>
+      </div>
+      <div class="dialog-actions"><button id="dialogPrimary" class="primary-btn">ПОНЯТНО</button></div>
+    </div>
+  </div>
+
+  <div id="mission" class="overlay hidden">
+    <div class="mission-card">
+      <div class="dialog-top"><span>МИНИ-ИСПЫТАНИЕ • МОДУЛЬ 01</span><button class="close-btn" id="closeMission">×</button></div>
+      <div class="mission-heading"><div class="mission-icon">◈</div><div><h2>Операция «Чистый контур»</h2><p>Отделение объекта от фона</p></div></div>
+      <p class="mission-copy">В макете потерялся главный объект. Нужно подготовить изображение для нового фона. Какой результат показывает, что объект отделён правильно?</p>
+      <div class="mission-options" id="missionOptions">
+        <button class="option" data-answer="wrong"><span class="option-art art-one">▧</span><span><b>Размыть весь снимок</b><small>Фон и объект остаются вместе</small></span><i>↗</i></button>
+        <button class="option" data-answer="correct"><span class="option-art art-two">◉</span><span><b>Оставить объект, скрыв фон</b><small>Объект можно поместить на другую сцену</small></span><i>↗</i></button>
+        <button class="option" data-answer="wrong"><span class="option-art art-three">▤</span><span><b>Уменьшить непрозрачность слоя</b><small>Весь слой становится прозрачнее</small></span><i>↗</i></button>
+      </div>
+      <div id="missionFeedback" class="feedback" aria-live="polite"></div>
+      <div class="mission-bottom"><span>НАГРАДА ЗА УСПЕХ: <b>+100 XP</b> · <b>1 КРИСТАЛЛ</b></span><button id="missionContinue" class="primary-btn" disabled>ПРОВЕРИТЬ ОТВЕТ</button></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
