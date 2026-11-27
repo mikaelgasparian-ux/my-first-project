@@ -1,90 +1,27 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My First Website</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-    margin: 0;
-    background: #101510;
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    text-align: center;
-}
+    <title>Мой первый сайт</title>
 
-.container {
-    padding: 30px;
-}
-
-h1 {
-    font-size: 42px;
-    color: #8cff65;
-}
-
-p {
-    color: #aaa;
-    font-size: 18px;
-}
-
-button {
-    background: #8cff65;
-    border: none;
-    padding: 15px 30px;
-    border-radius: 10px;
-    font-size: 16px;
-    cursor: pointer;
-}
-    /* Анимация появления */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Пульсация кнопки */
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 #8cff6560;
-    }
-    50% {
-        transform: scale(1.05);
-        box-shadow: 0 0 25px 8px #8cff6540;
-    }
-}
-
-h1 {
-    animation: fadeIn 1s ease-out;
-}
-
-p {
-    animation: fadeIn 1.5s ease-out;
-}
-
-button {
-    animation: pulse 2s infinite;
-}
-</style>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-<div class="container">
-    <h1>Привет, мир!</h1>
-    <p>Мой первый проект на GitHub.</p>
-    <button onclick="alert('Всё работает!')">
-        Проверить
-    </button>
-</div>
+
+    <div class="container">
+
+        <h1>Привет, мир!</h1>
+
+        <p>Мой первый проект на GitHub.</p>
+
+        <button onclick="alert('Всё работает!')">
+            Проверить
+        </button>
+
+    </div>
+
 </body>
 </html>
