@@ -40,6 +40,41 @@ button {
     font-size: 16px;
     cursor: pointer;
 }
+    /* Анимация появления */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Пульсация кнопки */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 #8cff6560;
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 25px 8px #8cff6540;
+    }
+}
+
+h1 {
+    animation: fadeIn 1s ease-out;
+}
+
+p {
+    animation: fadeIn 1.5s ease-out;
+}
+
+button {
+    animation: pulse 2s infinite;
+}
 </style>
 </head>
 
