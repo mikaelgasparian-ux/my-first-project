@@ -1,84 +1,64 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#101713">
-  <title>KIBER QUEST — Photoshop World</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d20">
+<title>KIBER QUEST — Photoshop World</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="game-shell">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">K</span><div><b>KIBER QUEST</b><small>PHOTOSHOP WORLD · ПРОТОТИП 0.2</small></div></div>
-      <div class="top-stats"><span>✦ <b id="xp">0</b> XP</span><span>◇ <b id="gems">0</b></span><span class="status-dot">● ONLINE</span></div>
-    </header>
+<div class="game">
+  <header class="hud">
+    <div class="brand"><span class="logo">K</span><div><b>KIBER QUEST</b><small>PHOTOSHOP WORLD</small></div></div>
+    <div class="stats"><span>⭐ <b id="xp">0</b> XP</span><span>💎 <b id="gems">0</b></span><span class="level">УРОВЕНЬ 1</span></div>
+    <nav><button data-panel="quests">☷ <span>Задания</span></button><button data-panel="inventory">▣ <span>Рюкзак</span></button><button data-panel="achievements">🏆 <span>Награды</span></button></nav>
+  </header>
 
-    <main class="layout">
-      <section class="game-panel">
-        <div class="scene-wrap">
-          <canvas id="game" width="960" height="620" aria-label="Игровая карта"></canvas>
-          <div class="scene-hint"><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> движение <span>·</span> <kbd>E</kbd> взаимодействие</div>
-          <div class="mobile-controls" aria-label="Мобильное управление">
-            <button data-dir="up">▲</button>
-            <div><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
-          </div>
-          <button id="interactMobile" class="interact-mobile">ВЗАИМОДЕЙСТВОВАТЬ</button>
-        </div>
-        <div class="bottom-strip"><span><i class="pulse"></i> Академия открыта</span><span id="locationName">Центральный холл</span><span>Задача: найти лабораторию</span></div>
-      </section>
+  <main class="stage" id="stage">
+    <img class="scene" src="assets/scenes/academy_hub.png" alt="Неоновая академия KIBER QUEST">
+    <div class="hotspot nova" data-action="nova" aria-label="Поговорить с Новой"><span>!</span></div>
+    <div class="hotspot terminal" data-action="terminal" aria-label="Терминал Photoshop"><span>Ps</span><small>ТЕРМИНАЛ</small></div>
+    <div class="hint">Нажми на Нову или терминал. На компьютере также доступны клавиши <kbd>E</kbd> и <kbd>1</kbd>.</div>
+    <div class="toast" id="toast"></div>
+  </main>
 
-      <aside class="sidebar">
-        <section class="profile-card">
-          <div class="section-label">ТВОЙ ПРОФИЛЬ</div>
-          <div class="profile-row"><div class="avatar">✦</div><div><b>Новичок академии</b><small>Ученик · уровень 1</small></div></div>
-          <div class="progress-label"><span>Прогресс модуля</span><b id="progressText">0%</b></div>
-          <div class="progress-track"><div id="progressBar"></div></div>
-        </section>
-        <section class="quest-card">
-          <div class="section-label">АКТИВНОЕ ЗАДАНИЕ</div>
-          <div class="quest-icon">⌖</div>
-          <h2>Первый шаг</h2>
-          <p>Найди Нову в центральном холле. Она покажет, как устроена академия.</p>
-          <div class="quest-foot"><span>ОСНОВНОЙ КВЕСТ</span><span>+100 XP</span></div>
-        </section>
-        <section class="modules">
-          <div class="section-label">МОДУЛЬ PHOTOSHOP</div>
-          <div class="module-row active"><span class="module-number">01</span><span><b>Чистый контур</b><small>Отделение объекта от фона</small></span><em>В ПРОЦЕССЕ</em></div>
-          <div class="module-row locked"><span class="module-number">02</span><span><b>Пространство фокуса</b><small>Размытие</small></span><em>ЗАКРЫТО</em></div>
-          <div class="module-row locked"><span class="module-number">03</span><span><b>Невидимые границы</b><small>Маски и слои</small></span><em>ЗАКРЫТО</em></div>
-          <div class="module-row locked"><span class="module-number">04</span><span><b>Световая энергия</b><small>Эффекты и наложение</small></span><em>ЗАКРЫТО</em></div>
-        </section>
-        <div class="side-tip"><span>✧</span><p><b>Подсказка</b><br>Подойди к персонажу или терминалу и нажми <kbd>E</kbd>.</p></div>
-      </aside>
-    </main>
+  <footer class="bottom">
+    <div class="quest"><div class="tag">ТЕКУЩЕЕ ЗАДАНИЕ</div><b id="questTitle">Первое знакомство</b><small id="questDesc">Поговори с Новой, чтобы узнать о миссии.</small></div>
+    <div class="progress"><div><span>ПРОГРЕСС PHOTOSHOP</span><b id="percent">0%</b></div><div class="bar"><i id="bar"></i></div></div>
+    <div class="controls"><kbd>1</kbd> Нова <kbd>2</kbd> Терминал</div>
+  </footer>
+</div>
+
+<section class="modal hidden" id="dialog">
+ <div class="card dialogue">
+  <button class="x" data-close>×</button><div class="eyebrow">АКАДЕМИЯ KIBER ONE</div>
+  <div class="person"><img src="assets/characters/nova_front.png" alt="Нова"><div><h2>Нова</h2><small>Наставник цифрового искусства</small></div></div>
+  <p id="dialogText">Привет! Добро пожаловать в Photoshop World.</p>
+  <button class="primary" id="dialogNext">ПОНЯТНО</button>
+ </div>
+</section>
+
+<section class="modal hidden" id="mission">
+ <div class="card mission">
+  <button class="x" data-close>×</button><div class="eyebrow">ПРАКТИЧЕСКАЯ МИССИЯ · 01</div>
+  <h2>Операция «Чистый контур»</h2>
+  <p>Подготовь объект для размещения на другом изображении. В настоящем Photoshop для этого используют выделение и удаление фонового слоя или маску.</p>
+  <div class="mock-editor">
+   <div class="editor-top"><span>OBJECT_01.PSD</span><span>100%</span></div>
+   <div class="editor-body"><div class="artboard" id="artboard"><div class="checker"></div><div class="object" id="object">✦</div><div class="outline hidden" id="outline"></div></div>
+    <div class="tools"><button id="selectTool" class="selected">⌖<small>Выделение</small></button><button id="removeTool">◌<small>Удалить фон</small></button></div>
+    <div class="layers"><b>СЛОИ</b><div>◉ Объект_01</div><div id="bgRow">◉ Фоновый слой</div></div>
+   </div>
   </div>
+  <div class="instruction" id="instruction">Шаг 1. Выбери «Выделение» и нажми на объект.</div>
+  <div class="actions"><button class="secondary" id="reset">СБРОСИТЬ</button><button class="primary" id="doStep" disabled>ВЫПОЛНИТЬ ШАГ</button></div>
+  <div id="feedback" class="feedback"></div>
+ </div>
+</section>
 
-  <div id="dialog" class="modal hidden">
-    <div class="modal-card dialog-card"><div class="modal-kicker">АКАДЕМИЯ · ДИАЛОГ</div><div class="dialog-person"><div class="npc-avatar">N</div><div><h2 id="dialogTitle">Нова</h2><small>Наставник цифрового искусства</small></div></div><p id="dialogText"></p><div class="modal-actions"><button id="dialogClose" class="primary-btn">ПОНЯТНО</button></div></div>
-  </div>
-
-  <div id="mission" class="modal hidden">
-    <div class="modal-card mission-card">
-      <div class="mission-head"><div><div class="modal-kicker">ПРАКТИЧЕСКАЯ МИССИЯ · 01</div><h2>Операция «Чистый контур»</h2></div><button id="missionClose" class="close-btn" aria-label="Закрыть">×</button></div>
-      <p class="mission-intro">Перед тобой объект на однотонном фоне. Твоя задача — подготовить его для размещения на другом изображении.</p>
-      <div class="editor">
-        <div class="editor-toolbar"><span>ФАЙЛ: OBJECT_01</span><span>100%</span></div>
-        <div class="editor-workspace">
-          <div class="fake-canvas" id="fakeCanvas">
-            <div class="checker"></div><div class="sample-object" id="sampleObject"><span>✦</span></div>
-            <div class="selection-ring hidden" id="selectionRing"></div>
-          </div>
-          <div class="editor-tools"><button class="tool active" id="toolSelect">⌖<small>Выделение</small></button><button class="tool" id="toolRemove">◌<small>Удалить фон</small></button></div>
-        </div>
-        <div class="layers-panel"><b>СЛОИ</b><div class="layer-item"><span>◉</span> Объект_01 <small>видимый</small></div><div class="layer-item bg-layer" id="bgLayer"><span>◉</span> Фоновый слой <small>видимый</small></div></div>
-      </div>
-      <div class="task-instruction" id="taskInstruction">Шаг 1 из 2. Выбери инструмент выделения и щёлкни по объекту.</div>
-      <div class="mission-actions"><button id="missionReset" class="secondary-btn">СБРОСИТЬ</button><button id="missionAction" class="primary-btn" disabled>ВЫПОЛНИТЬ ШАГ</button></div>
-      <div id="missionFeedback" class="feedback"></div>
-    </div>
-  </div>
-  <div id="toast" class="toast"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<section class="modal hidden" id="panel">
+ <div class="card dialogue"><button class="x" data-close>×</button><div class="eyebrow">ПРОФИЛЬ УЧЕНИКА</div><h2 id="panelTitle">Задания</h2><p id="panelText"></p><button class="primary" data-close>ЗАКРЫТЬ</button></div>
+</section>
+<script src="game.js"></script>
+</body></html>
