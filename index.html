@@ -1,27 +1,30 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>МУЗЛОТО — ДАЧА</title><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b18"><title>МУЗЛОТО — Новогодний выпуск</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="snow" aria-hidden="true"></div>
-<div class="scene">
-  <div class="topbar"><img class="dacha" src="assets/dacha-logo.png" alt="ДАЧА. Место тёплых встреч"></div>
-  <div class="disco"><span></span></div>
-  <div class="tv"><div class="tv-screen"><div class="tv-static"></div></div><div class="tv-knobs"></div></div>
-  <div class="pine pine-left"></div><div class="pine pine-right"></div>
-  <div class="gift gift-one"></div><div class="gift gift-two"></div>
-  <div class="cassette"><span>90-е • 2000-е</span><i></i><i></i></div>
-  <div class="vinyl"><div class="label"></div></div>
-  <main class="title-wrap">
-    <div class="sign"><h1>МУЗЛОТО</h1></div>
-    <div class="ribbon">Новогодний выпуск</div>
-    <div class="subtitle">Хиты 90-х и 2000-х</div>
-    <button id="start" class="start">▶ &nbsp; НАЧАТЬ ИГРУ</button>
-  </main>
-  <div class="floor-glow"></div>
-</div>
+<main class="scene" id="scene">
+  <div class="backdrop"></div><div class="shade"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="spot spot-a"></div><div class="spot spot-b"></div>
+  <div class="brand"><img src="assets/dacha-logo.png" alt="ДАЧА. Место тёплых встреч"></div>
+  <div class="topline"><span class="edition">НОВОГОДНИЙ МУЗЫКАЛЬНЫЙ ВЕЧЕР</span><span class="years">ХИТЫ 90-х • 2000-х</span></div>
+  <section class="hero" aria-label="Заставка Музлото">
+    <div class="title-wrap"><div class="title-frame"><span class="bulb-row" aria-hidden="true"></span><h1>МУЗЛОТО</h1><span class="shine"></span></div>
+      <div class="ribbon">НОВОГОДНИЙ ВЫПУСК</div>
+    </div>
+    <div class="sub-title">Хиты, которые мы помним <span>♥</span></div>
+    <div class="record" aria-hidden="true"><div class="record-label">МУЗ<br>ЛОТО</div></div>
+    <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <button id="start" class="start-btn"><span class="play-icon">▶</span><span>НАЧАТЬ ИГРУ</span><span class="btn-glow"></span></button>
+    <p class="hint">Вечер музыки • улыбок • воспоминаний</p>
+  </section>
+  <div class="decor decor-left">✦</div><div class="decor decor-right">✧</div>
+  <footer><span>ДАЧА</span><span class="footer-dot">•</span><span>Место тёплых встреч</span></footer>
+</main>
+<div class="toast" id="toast">Заставка готова. Игровой режим подключим следующим этапом.</div>
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>
