@@ -53,19 +53,97 @@
       <section class="screen game-screen" id="game-screen" aria-label="Игровой экран" aria-hidden="true" hidden>
         <div class="scene scene--game" aria-hidden="true"></div>
         <div class="game-vignette" aria-hidden="true"></div>
-        <header class="game-brand">
-          <img class="brand-logo" src="assets/dacha-logo.png" alt="ДАЧА. Место тёплых встреч" />
+        <header class="game-header">
+          <div class="game-brand">
+            <img class="brand-logo" src="assets/dacha-logo.png" alt="ДАЧА. Место тёплых встреч" />
+          </div>
+          <div class="game-headline">
+            <p>МУЗЛОТО · НОВОГОДНИЙ ВЫПУСК</p>
+            <h2>ИГРОВОЕ ПОЛЕ</h2>
+          </div>
+          <button class="back-button game-back" id="back-to-welcome" type="button" aria-label="Вернуться к заставке">← <span>ЗАСТАВКА</span></button>
         </header>
-        <div class="game-card">
-          <p class="game-eyebrow"><span class="live-dot"></span> МУЗЛОТО · НОВОГОДНИЙ ВЫПУСК</p>
-          <div class="card-rule"><span></span><i>✦</i><span></span></div>
-          <h2>ЗАЛ ГОТОВ К ИГРЕ</h2>
-          <p class="game-message">Здесь начнётся ваше музыкальное приключение.<br />Игровой экран уже готовится к выходу.</p>
-          <div class="game-equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          <button class="back-button" id="back-to-welcome" type="button">← <span>ВЕРНУТЬСЯ К ЗАСТАВКЕ</span></button>
+
+        <div class="game-layout">
+          <section class="board-panel" aria-labelledby="board-title">
+            <div class="board-topline">
+              <div>
+                <h3 id="board-title">ИГРОВОЕ ПОЛЕ</h3>
+                <p>Выберите номер деревянного бочонка</p>
+              </div>
+              <div class="board-progress" id="board-progress"><strong id="drawn-count">0</strong><span> / 40</span></div>
+            </div>
+            <div class="state-legend" aria-label="Состояния номеров">
+              <span><i class="legend-swatch"></i>СВОБОДЕН</span>
+              <span><i class="legend-swatch legend-swatch--played"></i>СЫГРАН</span>
+              <span><i class="legend-swatch legend-swatch--current"></i>ТЕКУЩИЙ</span>
+            </div>
+            <div class="number-grid" id="number-grid" role="group" aria-label="Номера бочонков от 1 до 40"></div>
+          </section>
+
+          <aside class="game-sidebar" aria-label="Текущий номер и композиция">
+            <section class="barrel-card" aria-labelledby="barrel-title">
+              <div class="barrel-glow" aria-hidden="true"></div>
+              <p class="card-kicker" id="barrel-title">ВЫПАВШИЙ БОЧОНОК</p>
+              <div class="barrel-number-wrap"><span class="barrel-number" id="current-number" aria-live="polite">—</span></div>
+              <p class="barrel-status" id="barrel-status">ОЖИДАЕМ ПЕРВЫЙ НОМЕР</p>
+              <p class="barrel-hint" id="barrel-hint">Выберите номер на игровом поле</p>
+            </section>
+
+            <section class="song-card" aria-labelledby="song-card-title">
+              <div class="song-card-heading">
+                <span class="song-note" aria-hidden="true">♫</span>
+                <h3 id="song-card-title">ИСПОЛНИТЕЛЬ И ПЕСНЯ</h3>
+              </div>
+              <div class="answer-content" id="answer-content" aria-live="polite">
+                <div class="answer-hidden" id="answer-hidden">
+                  <span class="answer-dots">••••••</span>
+                  <strong>ОТВЕТ ПОКА СКРЫТ</strong>
+                  <small>Откройте его отдельной кнопкой</small>
+                </div>
+                <div class="answer-details" id="answer-details" hidden>
+                  <div><span>ИСПОЛНИТЕЛЬ</span><strong id="song-artist">Не добавлен</strong></div>
+                  <div><span>КОМПОЗИЦИЯ</span><strong id="song-title">Данные не внесены</strong></div>
+                </div>
+              </div>
+              <p class="audio-note"><span></span>АУДИОПРОИГРЫВАНИЕ ЕЩЁ НЕ ПОДКЛЮЧЕНО</p>
+            </section>
+          </aside>
         </div>
-        <p class="game-footnote">КАФЕ «ДАЧА» · МЕСТО ТЁПЛЫХ ВСТРЕЧ</p>
+
+        <footer class="control-dock" aria-label="Управление игрой">
+          <div class="control-topline">
+            <span>УПРАВЛЕНИЕ ИГРОЙ</span>
+            <span id="control-hint">Выберите номер на поле — песня не запустится автоматически</span>
+          </div>
+          <div class="control-buttons">
+            <button class="game-action" id="action-play" type="button" aria-label="Запустить композицию выбранного номера"><span class="action-icon" aria-hidden="true">▶</span><span class="action-name">ЗАПУСТИТЬ</span></button>
+            <button class="game-action" id="action-pause" type="button" aria-label="Пауза или продолжить"><span class="action-icon" aria-hidden="true">Ⅱ</span><span class="action-name">ПАУЗА</span></button>
+            <button class="game-action" id="action-repeat" type="button" aria-label="Повторить композицию"><span class="action-icon" aria-hidden="true">↻</span><span class="action-name">ПОВТОРИТЬ</span></button>
+            <button class="game-action game-action--reveal" id="action-reveal" type="button" aria-label="Показать ответ"><span class="action-icon" aria-hidden="true">✦</span><span class="action-name">ПОКАЗАТЬ ОТВЕТ</span></button>
+            <button class="game-action game-action--primary" id="action-next" type="button" aria-label="Выбрать следующий номер"><span class="action-icon" aria-hidden="true">→</span><span class="action-name">СЛЕДУЮЩИЙ</span></button>
+            <button class="game-action" id="action-undo" type="button" aria-label="Отменить последнее действие" disabled><span class="action-icon" aria-hidden="true">↶</span><span class="action-name">ОТМЕНИТЬ</span></button>
+            <button class="game-action game-action--danger" id="action-reset" type="button" aria-label="Сбросить игру"><span class="action-icon" aria-hidden="true">↺</span><span class="action-name">СБРОСИТЬ</span></button>
+          </div>
+        </footer>
       </section>
+
+      <button class="fullscreen-button" id="fullscreen-toggle" type="button" aria-label="На весь экран" aria-pressed="false" title="На весь экран">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg>
+        <span id="fullscreen-label">НА ВЕСЬ ЭКРАН</span>
+      </button>
+
+      <div class="ui-toast" id="ui-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+        <p>ПОДТВЕРЖДЕНИЕ</p>
+        <h2 id="reset-title">СБРОСИТЬ ИГРУ?</h2>
+        <span>Текущий прогресс этой сессии будет сброшен.</span>
+        <div>
+          <button id="cancel-reset" type="button">ОСТАВИТЬ</button>
+          <button id="confirm-reset" type="button">СБРОСИТЬ</button>
+        </div>
+      </dialog>
     </main>
     <script src="script.js" defer></script>
   </body>
