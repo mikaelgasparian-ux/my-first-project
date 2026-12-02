@@ -13,7 +13,7 @@
   const resetDialog = document.querySelector('#reset-dialog');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const STORAGE_KEY = 'muzloto-game-state-v1';
+  const STORAGE_KEY = 'muzloto-game-state-v2';
   const GAME_SIZE = 40;
   const AUDIO_CONNECTED = false;
   const tracks = Array.from({ length: GAME_SIZE }, (_, index) => {
@@ -254,13 +254,17 @@
       stopAudio();
       activeAudio = new Audio(track.audioPath);
     }
-    activeAudio.loop = repeat;
-    activeAudio.currentTime = 0;
-    activeAudio.play().then(() => {
+    const audio = activeAudio;
+    const number = state.currentNumber;
+    audio.loop = repeat;
+    audio.currentTime = 0;
+    audio.play().then(() => {
+      if (activeAudio !== audio || state.currentNumber !== number) return;
       state.playbackStatus = 'playing';
-      state.playedNumbers = [...new Set([...state.playedNumbers, state.currentNumber])];
+      state.playedNumbers = [...new Set([...state.playedNumbers, number])];
       updateGameState();
     }).catch(() => {
+      if (activeAudio !== audio || state.currentNumber !== number) return;
       state.playbackStatus = 'idle';
       renderGame();
       showToast('Не удалось запустить аудиофайл этого номера.');
