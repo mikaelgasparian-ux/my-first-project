@@ -188,18 +188,19 @@
     const playButton = document.querySelector('#action-play');
     const pauseButton = document.querySelector('#action-pause');
     const repeatButton = document.querySelector('#action-repeat');
+    const stopButton = document.querySelector('#action-stop');
     const revealButton = document.querySelector('#action-reveal');
-    const nextButton = document.querySelector('#action-next');
     const undoButton = document.querySelector('#action-undo');
     if (playButton) playButton.disabled = !currentNumber;
     if (pauseButton) pauseButton.disabled = !currentNumber;
     if (repeatButton) repeatButton.disabled = !currentNumber;
+    if (stopButton) stopButton.disabled = !currentNumber;
     if (revealButton) {
       revealButton.disabled = !currentNumber;
-      const label = revealButton.querySelector('.action-name');
-      if (label) label.textContent = state.answerRevealed ? 'СКРЫТЬ ОТВЕТ' : 'ПОКАЗАТЬ ОТВЕТ';
+      const label = state.answerRevealed ? 'Скрыть ответ' : 'Показать ответ';
+      revealButton.setAttribute('aria-label', label);
+      revealButton.setAttribute('title', label);
     }
-    if (nextButton) nextButton.disabled = state.gameComplete;
     if (undoButton) undoButton.disabled = undoStack.length === 0;
   }
 
@@ -227,31 +228,6 @@
     state.playbackStatus = 'idle';
     state.gameComplete = selectedCount() === GAME_SIZE;
     updateGameState();
-  }
-
-  function selectNextNumber() {
-    if (state.gameComplete) {
-      showToast('Все 40 номеров уже выбраны. Сбросьте игру, чтобы начать заново.');
-      return;
-    }
-    const usedNumbers = new Set([...state.playedNumbers, ...(state.currentNumber ? [state.currentNumber] : [])]);
-    const startFrom = state.currentNumber || 0;
-    let nextNumber = null;
-    for (let step = 1; step <= GAME_SIZE; step += 1) {
-      const candidate = ((startFrom + step - 1) % GAME_SIZE) + 1;
-      if (!usedNumbers.has(candidate)) {
-        nextNumber = candidate;
-        break;
-      }
-    }
-    if (!nextNumber) {
-      state.gameComplete = true;
-      saveState();
-      renderGame();
-      showToast('Все номера уже сыграны. Игра завершена.');
-      return;
-    }
-    selectNumber(nextNumber);
   }
 
   function revealAnswer() {
@@ -309,6 +285,21 @@
       state.playbackStatus = 'paused';
       renderGame();
     }
+  }
+
+  function stopSelectedTrack() {
+    if (!state.currentNumber) {
+      showToast('Сначала выберите номер композиции.');
+      return;
+    }
+    if (!AUDIO_CONNECTED || !activeAudio) {
+      showToast(`Аудио для номера ${padNumber(state.currentNumber)} пока не подключено.`);
+      return;
+    }
+    stopAudio();
+    state.playbackStatus = 'idle';
+    renderGame();
+    showToast('Воспроизведение остановлено.');
   }
 
   function undoLastAction() {
@@ -443,8 +434,8 @@
   document.querySelector('#action-play')?.addEventListener('click', () => playSelectedTrack());
   document.querySelector('#action-pause')?.addEventListener('click', togglePause);
   document.querySelector('#action-repeat')?.addEventListener('click', () => playSelectedTrack(true));
+  document.querySelector('#action-stop')?.addEventListener('click', stopSelectedTrack);
   document.querySelector('#action-reveal')?.addEventListener('click', revealAnswer);
-  document.querySelector('#action-next')?.addEventListener('click', selectNextNumber);
   document.querySelector('#action-undo')?.addEventListener('click', undoLastAction);
   document.querySelector('#action-reset')?.addEventListener('click', () => resetDialog?.showModal());
   document.querySelector('#cancel-reset')?.addEventListener('click', () => resetDialog?.close());
