@@ -117,13 +117,27 @@
             <span id="control-hint">Выберите номер на поле — песня не запустится автоматически</span>
           </div>
           <div class="control-buttons">
-            <button class="game-action" id="action-play" type="button" aria-label="Запустить композицию выбранного номера"><span class="action-icon" aria-hidden="true">▶</span><span class="action-name">ЗАПУСТИТЬ</span></button>
-            <button class="game-action" id="action-pause" type="button" aria-label="Пауза или продолжить"><span class="action-icon" aria-hidden="true">Ⅱ</span><span class="action-name">ПАУЗА</span></button>
-            <button class="game-action" id="action-repeat" type="button" aria-label="Повторить композицию"><span class="action-icon" aria-hidden="true">↻</span><span class="action-name">ПОВТОРИТЬ</span></button>
-            <button class="game-action game-action--reveal" id="action-reveal" type="button" aria-label="Показать ответ"><span class="action-icon" aria-hidden="true">✦</span><span class="action-name">ПОКАЗАТЬ ОТВЕТ</span></button>
-            <button class="game-action game-action--primary" id="action-next" type="button" aria-label="Выбрать следующий номер"><span class="action-icon" aria-hidden="true">→</span><span class="action-name">СЛЕДУЮЩИЙ</span></button>
-            <button class="game-action" id="action-undo" type="button" aria-label="Отменить последнее действие" disabled><span class="action-icon" aria-hidden="true">↶</span><span class="action-name">ОТМЕНИТЬ</span></button>
-            <button class="game-action game-action--danger" id="action-reset" type="button" aria-label="Сбросить игру"><span class="action-icon" aria-hidden="true">↺</span><span class="action-name">СБРОСИТЬ</span></button>
+            <button class="game-action game-action--playback" id="action-play" type="button" aria-label="Запустить композицию выбранного номера" title="Запустить">
+              <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2c0-.8.9-1.3 1.6-.8l10.1 6.8a1 1 0 0 1 0 1.6l-10.1 6.8c-.7.5-1.6 0-1.6-.8V5.2Z" /></svg></span>
+            </button>
+            <button class="game-action game-action--playback" id="action-pause" type="button" aria-label="Пауза или продолжить" title="Пауза / продолжить">
+              <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg></span>
+            </button>
+            <button class="game-action game-action--playback" id="action-repeat" type="button" aria-label="Повторить композицию" title="Повторить трек">
+              <span class="action-icon action-icon--stroke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3" /></svg></span>
+            </button>
+            <button class="game-action game-action--playback" id="action-stop" type="button" aria-label="Остановить композицию" title="Стоп">
+              <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg></span>
+            </button>
+            <button class="game-action game-action--reveal" id="action-reveal" type="button" aria-label="Показать ответ" title="Показать ответ">
+              <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1.1 6.2-5.7-3-5.7 3 1.1-6.2-4.5-4.4 6.3-.9L12 2.8Z" /></svg></span>
+            </button>
+            <button class="game-action game-action--danger" id="action-undo" type="button" aria-label="Отменить последнее действие" title="Отменить" disabled>
+              <span class="action-icon action-icon--stroke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" /></svg></span>
+            </button>
+            <button class="game-action game-action--danger" id="action-reset" type="button" aria-label="Сбросить игру" title="Сбросить игру">
+              <span class="action-icon action-icon--stroke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.6 9a7.5 7.5 0 1 1-.2 6M4.4 3.5v5.8h5.8" /></svg></span>
+            </button>
           </div>
         </footer>
       </section>
