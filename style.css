@@ -490,7 +490,7 @@ button { font: inherit; }
 }
 
 .board-panel { position: relative; display: grid; min-width: 0; min-height: 0; grid-template-rows: auto auto minmax(0, 1fr); gap: clamp(7px, .9vh, 12px); }
-.holiday-hat--board { position: absolute; z-index: 3; top: -18px; right: clamp(90px, 8vw, 150px); width: clamp(76px, 7vw, 128px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 13px rgba(0, 0, 0, .42)); pointer-events: none; transform: rotate(10deg); }
+.holiday-hat--barrel { position: absolute; z-index: 3; top: 2%; right: 6%; width: clamp(76px, 6.6vw, 108px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 8px 13px rgba(0, 0, 0, .42)); pointer-events: none; transform: rotate(12deg); }
 
 .board-topline {
   display: flex;
@@ -829,7 +829,7 @@ button { font: inherit; }
   .game-back { display: none; }
   .game-layout { top: 11vh; right: 2vw; bottom: 21vh; left: 2vw; grid-template-columns: minmax(0, 1.7fr) minmax(120px, .9fr); gap: 7px; }
   .board-panel { grid-template-rows: auto minmax(0, 1fr); }
-  .holiday-hat--board { top: -11px; right: clamp(66px, 18vw, 92px); width: clamp(46px, 13vw, 68px); }
+  .holiday-hat--barrel { top: 5%; right: 3%; width: clamp(42px, 10vw, 58px); }
   .board-topline { min-height: 28px; }
   .board-topline p,
   .state-legend,
