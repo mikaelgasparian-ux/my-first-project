@@ -132,55 +132,10 @@ button { font: inherit; }
   filter: drop-shadow(0 2px 16px rgba(5, 8, 16, .48));
 }
 
-.brand-kicker {
-  margin-top: -1.65rem;
-  color: rgba(245, 240, 231, .75);
-  font-size: clamp(8px, .56vw, 11px);
-  font-weight: 600;
-  letter-spacing: .34em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 8px #000;
-}
-
-.record-overlay {
-  position: absolute;
-  z-index: 1;
-  top: 44%;
-  right: -3.1vw;
-  width: clamp(220px, 23vw, 430px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  opacity: .52;
-  transform: translateY(-50%);
-  background: conic-gradient(
-    from 16deg,
-    transparent 0deg 56deg,
-    rgba(255, 255, 255, .3) 76deg,
-    rgba(255, 255, 255, .04) 96deg,
-    transparent 119deg 218deg,
-    rgba(133, 198, 255, .2) 246deg,
-    rgba(255, 255, 255, .03) 263deg,
-    transparent 286deg 360deg
-  );
-  -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 24% 94%, transparent 96%);
-  mask: radial-gradient(circle, transparent 0 22%, #000 24% 94%, transparent 96%);
-  animation: record-turn 32s linear infinite;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-.record-overlay::before {
-  position: absolute;
-  inset: 28%;
-  border: 1px solid rgba(237, 243, 255, .12);
-  border-radius: 50%;
-  content: '';
-}
-
 .hero-copy {
   position: absolute;
   z-index: 5;
-  top: 31.8%;
+  top: 36%;
   left: 50%;
   display: flex;
   width: min(90vw, 1280px);
@@ -190,29 +145,6 @@ button { font: inherit; }
   transform: translateX(-50%);
   animation: hero-arrive 1.25s .1s cubic-bezier(.15,.7,.2,1) both;
 }
-
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: clamp(10px, 1.1vw, 22px);
-  margin: 0 0 clamp(12px, 1.3vw, 24px);
-  color: rgba(247, 215, 159, .93);
-  font-size: clamp(9px, .8vw, 15px);
-  font-weight: 600;
-  letter-spacing: .3em;
-  line-height: 1.3;
-  text-transform: uppercase;
-  text-shadow: 0 2px 12px #080915;
-}
-
-.eyebrow span {
-  width: clamp(20px, 2.5vw, 46px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(244, 196, 118, .88));
-  box-shadow: 0 0 8px rgba(255, 203, 121, .5);
-}
-
-.eyebrow span:last-child { transform: rotate(180deg); }
 
 .show-title {
   position: relative;
@@ -284,22 +216,13 @@ button { font: inherit; }
 }
 
 .ribbon span {
-  color: #fff8e9;
+  color: #571622;
   font-size: clamp(12px, 1.15vw, 20px);
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: .18em;
   line-height: 1;
   white-space: nowrap;
-  text-shadow: 0 1px 1px rgba(86, 45, 13, .7), 0 0 12px rgba(255, 235, 190, .3);
-}
-
-.hero-caption {
-  margin: clamp(14px, 1.8vw, 31px) 0 0;
-  color: rgba(239, 240, 244, .76);
-  font-size: clamp(10px, .77vw, 15px);
-  font-weight: 500;
-  letter-spacing: .16em;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, .86);
+  text-shadow: 0 1px 0 rgba(255, 244, 218, .35);
 }
 
 .welcome-footer {
@@ -386,28 +309,6 @@ button { font: inherit; }
 }
 
 .start-button:hover .button-arrow { transform: translate(3px, -60%); }
-
-.footer-note {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin: clamp(15px, 1.4vw, 23px) 0 0;
-  color: rgba(246, 239, 224, .72);
-  font-size: clamp(8px, .65vw, 12px);
-  font-weight: 600;
-  letter-spacing: .19em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 9px rgba(0, 0, 0, .92);
-}
-
-.footer-line {
-  display: block;
-  width: clamp(15px, 2vw, 36px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(245, 211, 157, .7));
-}
-
-.footer-line:last-child { transform: rotate(180deg); }
 
 .equalizer {
   position: absolute;
@@ -607,7 +508,6 @@ button { font: inherit; }
   100% { background-position: 135% 0; }
 }
 
-@keyframes record-turn { to { rotate: 360deg; } }
 @keyframes equalize { from { transform: scaleY(.26); opacity: .54; } to { transform: scaleY(1); opacity: 1; } }
 @keyframes twinkle { 0%, 100% { opacity: .3; filter: brightness(.8); } 50% { opacity: 1; filter: brightness(1.3); } }
 @keyframes beam-sway { from { rotate: -7deg; opacity: .1; } to { rotate: 8deg; opacity: .21; } }
@@ -618,10 +518,8 @@ button { font: inherit; }
 @media (max-width: 900px) {
   .brand-lockup { top: .8%; }
   .brand-logo { width: clamp(190px, 25vw, 270px); height: clamp(126px, 17vw, 172px); }
-  .brand-kicker { margin-top: -1.45rem; }
-  .hero-copy { top: 34%; width: 95vw; }
+  .hero-copy { top: 37%; width: 95vw; }
   .show-title { font-size: clamp(65px, 12vw, 120px); }
-  .record-overlay { right: -4vw; width: clamp(190px, 29vw, 320px); }
   .equalizer { bottom: 21%; opacity: .55; }
   .equalizer--left { left: 2%; }
   .equalizer--right { right: 2%; }
@@ -631,16 +529,11 @@ button { font: inherit; }
 @media (max-width: 600px) {
   .light-beam { width: 48vw; opacity: .1; }
   .brand-logo { width: 205px; height: 137px; }
-  .brand-kicker { margin-top: -1.55rem; font-size: 8px; }
-  .hero-copy { top: 33.5%; width: 96vw; }
-  .eyebrow { gap: 8px; margin-bottom: 12px; font-size: 8px; letter-spacing: .15em; }
-  .eyebrow span { width: 14px; }
+  .hero-copy { top: 36.5%; width: 96vw; }
   .show-title { font-size: clamp(54px, 15.1vw, 90px); letter-spacing: -.07em; }
   .ribbon-wrap { margin-top: 15px; }
   .ribbon { width: min(310px, 86vw); min-height: 43px; padding: 0 16px; }
   .ribbon span { font-size: 11px; letter-spacing: .15em; }
-  .hero-caption { width: 90%; margin-top: 15px; font-size: 10px; letter-spacing: .08em; line-height: 1.6; }
-  .record-overlay { display: none; }
   .equalizer { bottom: 21%; width: 100px; height: 42px; gap: 4px; }
   .equalizer--left { left: 1%; }
   .equalizer--right { right: 1%; }
@@ -651,8 +544,6 @@ button { font: inherit; }
   .button-label { font-size: 14px; letter-spacing: .12em; }
   .play-mark { width: 26px; }
   .button-arrow { right: 17px; font-size: 19px; }
-  .footer-note { gap: 7px; margin-top: 13px; font-size: 7px; letter-spacing: .1em; }
-  .footer-line { width: 11px; }
   .game-brand { top: -3.4%; transform: translateX(-50%) scale(.72); }
   .game-card { width: 90vw; min-height: 400px; padding: 36px 22px; }
   .game-eyebrow { font-size: 8px; letter-spacing: .13em; }
@@ -663,16 +554,12 @@ button { font: inherit; }
 @media (max-height: 650px) and (min-width: 601px) {
   .brand-logo { width: 215px; height: 139px; }
   .brand-lockup { top: -2%; }
-  .brand-kicker { margin-top: -1.35rem; }
-  .hero-copy { top: 29%; }
+  .hero-copy { top: 32%; }
   .show-title { font-size: min(10vw, 132px); }
-  .eyebrow { margin-bottom: 10px; }
   .ribbon-wrap { margin-top: 10px; }
   .ribbon { min-height: 44px; }
-  .hero-caption { margin-top: 10px; }
   .start-button { min-height: 58px; }
   .welcome-footer { bottom: 1.2%; }
-  .footer-note { margin-top: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
