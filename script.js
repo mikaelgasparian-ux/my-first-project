@@ -163,6 +163,7 @@
 
     const barrelStatus = document.querySelector('#barrel-status');
     const barrelHint = document.querySelector('#barrel-hint');
+    document.querySelector('.barrel-card')?.classList.toggle('is-lit', Boolean(currentNumber));
     if (barrelStatus) barrelStatus.textContent = getBarrelStatus();
     if (barrelHint) {
       barrelHint.textContent = currentNumber
@@ -222,7 +223,6 @@
 
     rememberAction();
     stopAudio();
-    if (state.currentNumber) state.playedNumbers = [...new Set([...state.playedNumbers, state.currentNumber])];
     state.currentNumber = number;
     state.answerRevealed = false;
     state.playbackStatus = 'idle';
@@ -258,6 +258,7 @@
     activeAudio.currentTime = 0;
     activeAudio.play().then(() => {
       state.playbackStatus = 'playing';
+      state.playedNumbers = [...new Set([...state.playedNumbers, state.currentNumber])];
       updateGameState();
     }).catch(() => {
       state.playbackStatus = 'idle';
