@@ -15,14 +15,17 @@
 
   const STORAGE_KEY = 'muzloto-game-state-v2';
   const GAME_SIZE = 40;
-  const AUDIO_CONNECTED = false;
   const tracks = Array.from({ length: GAME_SIZE }, (_, index) => {
     const number = index + 1;
+    const demoTrack = {
+      1: { audioPath: 'assets/audio/001.mp3', artist: 'Фактор 2', title: 'Красавица' },
+      2: { audioPath: 'assets/audio/002.mp3', artist: 'Татьяна Буланова', title: 'Мой ненаглядный' },
+    }[number];
     return {
       number,
-      audioPath: `assets/audio/${String(number).padStart(3, '0')}.mp3`,
-      artist: null,
-      title: null,
+      audioPath: demoTrack?.audioPath || null,
+      artist: demoTrack?.artist || null,
+      title: demoTrack?.title || null,
     };
   });
 
@@ -246,7 +249,7 @@
       return;
     }
     const track = tracks.find(item => item.number === state.currentNumber);
-    if (!AUDIO_CONNECTED || !track?.audioPath) {
+    if (!track?.audioPath) {
       showToast(`Аудио для номера ${padNumber(state.currentNumber)} пока не подключено.`);
       return;
     }
@@ -276,7 +279,7 @@
       showToast('Сначала выберите номер композиции.');
       return;
     }
-    if (!AUDIO_CONNECTED || !activeAudio) {
+    if (!activeAudio) {
       showToast(`Аудио для номера ${padNumber(state.currentNumber)} пока не подключено.`);
       return;
     }
@@ -297,7 +300,7 @@
       showToast('Сначала выберите номер композиции.');
       return;
     }
-    if (!AUDIO_CONNECTED || !activeAudio) {
+    if (!activeAudio) {
       showToast(`Аудио для номера ${padNumber(state.currentNumber)} пока не подключено.`);
       return;
     }
