@@ -981,6 +981,10 @@ select:focus-visible {
 .draft-actions .btn{white-space:normal;text-align:center;padding-inline:.65rem}
 @media(max-width:420px){.hero .btn{font-size:.85rem}.object{gap:.4rem;font-size:.82rem}}
 @media(prefers-reduced-motion: reduce){.reveal:not(.in){opacity:1;transform:none}.marquee__track{animation:none!important}}
+#advantages .section-head h2{grid-column:1/-1}
+.requisites{padding:1.15rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.requisites summary{cursor:pointer;color:var(--signal);font-weight:bold}
+.requisites p{margin-top:.7rem;line-height:1.65;color:var(--muted)}
 </style>
 <noscript><style>.reveal:not(.in){opacity:1;transform:none}.form-card__sub{display:none}</style></noscript>
 </head>
@@ -1033,7 +1037,7 @@ select:focus-visible {
 <div class="guard">
 <div class="chip chip--a">
 <span class="chip__dot"></span>
-<div><b>Лицензия ЧОО</b><small>№ Л056-00106-91/08172933</small></div>
+<div><b>Альфа Охрана Групп</b><small>Симферополь</small></div>
 </div>
 <img alt="Иллюстрация сотрудника охраны" class="guard__img" decoding="async" height="1310" src="guard.webp" width="1200"/>
 </div>
@@ -1042,8 +1046,8 @@ select:focus-visible {
 </section>
 <div aria-label="Условия охраны" class="marquee" role="region">
 <div class="marquee__track">
-<div class="marquee__group"><span class="marquee__item">Симферополь</span><span class="marquee__item">Альфа Охрана Групп</span><span class="marquee__item">Частная охранная организация</span><span class="marquee__item">Лицензия ЧОО</span><span class="marquee__item">Связь в MAX</span><span class="marquee__item">+7 979 01 01 772</span></div>
-<div aria-hidden="true" class="marquee__group"><span class="marquee__item">Симферополь</span><span class="marquee__item">Альфа Охрана Групп</span><span class="marquee__item">Частная охранная организация</span><span class="marquee__item">Лицензия ЧОО</span><span class="marquee__item">Связь в MAX</span><span class="marquee__item">+7 979 01 01 772</span></div>
+<div class="marquee__group"><span class="marquee__item">Симферополь</span><span class="marquee__item">Альфа Охрана Групп</span><span class="marquee__item">Частная охранная организация</span><span class="marquee__item">Связь в MAX</span><span class="marquee__item">+7 979 01 01 772</span></div>
+<div aria-hidden="true" class="marquee__group"><span class="marquee__item">Симферополь</span><span class="marquee__item">Альфа Охрана Групп</span><span class="marquee__item">Частная охранная организация</span><span class="marquee__item">Связь в MAX</span><span class="marquee__item">+7 979 01 01 772</span></div>
 </div>
 </div>
 <section class="section" id="services">
@@ -1102,7 +1106,7 @@ select:focus-visible {
 <div class="section-head reveal">
 <span class="eyebrow">О компании</span>
 <h2>Альфа Охрана Групп</h2>
-<p>Лицензия на частную охранную деятельность и реквизиты организации.</p>
+
 </div>
 <div class="bento">
 <article class="card bento__hero">
@@ -1117,29 +1121,12 @@ select:focus-visible {
 </div>
 </article>
 <div class="bento__list" data-stagger="">
+<!-- После подтверждения стажа сотрудников включить карточку опыта. -->
 <article class="card bento__item">
 <div class="card__icon card__icon--sm">
 <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"></path></svg>
 </div>
-<h3>Лицензия на частную охранную деятельность</h3><p>№ Л056-00106-91/08172933</p>
-</article>
-<article class="card bento__item">
-<div class="card__icon card__icon--sm">
-<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-</div>
-<h3>Срок действия</h3><p>С 13 ноября 2026 года по 13 ноября 2031 года</p>
-</article>
-<article class="card bento__item">
-<div class="card__icon card__icon--sm">
-<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="11" rx="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-</div>
-<h3>Кем выдана</h3><p>Главное управление Росгвардии по Республике Крым и г. Севастополю</p>
-</article>
-<article class="card bento__item">
-<div class="card__icon card__icon--sm">
-<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
-</div>
-<h3>Регистрационные данные</h3><p>ИНН 9106019495 · КПП 910601001<br>ОГРН 1259100016746</p>
+<h3>Лицензия ЧОО</h3><p>№ Л056-00106-91/08172933</p>
 </article>
 <article class="card bento__item">
 <div class="card__icon card__icon--sm">
@@ -1147,6 +1134,7 @@ select:focus-visible {
 </div>
 <h3>Директор</h3><p>Любченко Владимир Николаевич</p>
 </article>
+<details class="requisites"><summary>Реквизиты компании</summary><p>ИНН 9106019495 · КПП 910601001<br>ОГРН 1259100016746</p></details>
 </div>
 </div>
 </div>
@@ -1162,7 +1150,7 @@ select:focus-visible {
 <div class="steps reveal" data-stagger="">
 <article class="step">
 <span class="step__num">01</span>
-<h3>Обращение</h3><p>Позвоните или напишите в MAX. Укажите населённый пункт и тип объекта.</p>
+<h3>Обращение</h3><p>Оставьте заявку или позвоните. Укажите населённый пункт и тип объекта.</p>
 </article>
 <article class="step">
 <span class="step__num">02</span>
@@ -1283,7 +1271,7 @@ select:focus-visible {
 <div class="cta__info reveal">
 <span class="eyebrow">Контакты</span>
 <h2>Рассчитаем стоимость охраны вашего объекта</h2>
-<p>Позвоните нам или подготовьте сообщение для MAX. Чтобы уточнить условия, укажите, в каком городе находится объект.</p>
+<p>Расскажите, какой объект нужно охранять и где он находится. Уточним детали и подготовим расчёт.</p>
 <ul class="contacts">
 <li>
 <span class="contacts__icon">
@@ -1312,8 +1300,8 @@ select:focus-visible {
 </div>
 <div class="form-card reveal" data-delay="120">
 <div class="form-card__inner">
-<h3>Заявка для MAX</h3>
-<p class="form-card__sub">Заполните форму, затем скопируйте готовый текст и отправьте его в MAX.</p>
+<h3>Получить расчёт</h3>
+<p class="form-card__sub">Укажите имя, номер телефона и тип объекта.</p>
 <noscript><a href="tel:+79790101772">Позвонить в компанию</a></noscript>
 <form class="lead-form" hidden="" id="lead-form" novalidate="">
 <div class="form-body">
@@ -1339,19 +1327,18 @@ select:focus-visible {
 <span>Согласен на обработку данных для ответа на заявку</span>
 </label>
 <span class="field__err consent-error" id="consent-error">Подтвердите согласие</span>
-<button class="btn btn--primary btn--block" type="submit">Подготовить заявку</button>
-<p class="form-note">До отправки в MAX данные остаются на вашем устройстве.</p>
+<button class="btn btn--primary btn--block" type="submit">Отправить заявку</button>
+<p class="form-note">Приём заявок по почте пока не подключён. Можно подготовить черновик или позвонить нам.</p>
 </div>
 <div aria-labelledby="draft-title" class="form-success" tabindex="-1">
 <div class="form-success__icon">
 <svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
 </div>
 <h3 id="draft-title">Черновик заявки готов</h3>
-<p>Заявка ещё не отправлена. Найдите компанию в MAX по номеру +7 979 01 01 772 и отправьте ей текст ниже.</p>
-<textarea id="message" aria-label="Текст заявки" rows="6"></textarea>
+<p id="draft-help">Заявка не отправлена. Пока почта не подключена, свяжитесь с нами по телефону.</p>
+<textarea id="message" aria-label="Черновик письма" rows="6" readonly></textarea>
 <div class="draft-actions">
-<button type="button" class="btn btn--primary btn--block" id="open-draft">Скопировать заявку</button>
-<a class="btn btn--ghost btn--block" href="https://web.max.ru/" target="_blank" rel="noopener noreferrer">Открыть MAX в браузере ↗</a>
+<a class="btn btn--primary btn--block" id="open-draft" href="tel:+79790101772">Позвонить в компанию</a>
 <button class="btn btn--ghost btn--block" id="edit-draft" type="button">Вернуться к заявке</button>
 <button class="draft-reset" id="send-again" type="button">Заполнить новую заявку</button>
 </div>
@@ -1390,12 +1377,12 @@ select:focus-visible {
 <div class="footer__col">
 <h4>Контакты</h4>
 <a href="tel:+79790101772">+7 979 01 01 772</a>
-<div class="footer__contact">MAX по этому номеру</div><a href="#advantages">Лицензия и реквизиты</a><div class="footer__contact">Симферополь</div>
+<div class="footer__contact">MAX по этому номеру</div><a href="#advantages">О компании</a><div class="footer__contact">Симферополь</div>
 </div>
 </div>
 <div class="footer__bottom">
 <span>© 2026 «Альфа Охрана Групп». Все права защищены.</span>
-<span class="footer__tagline">Лицензия № Л056-00106-91/08172933</span>
+
 </div>
 </div>
 </footer>
@@ -1507,6 +1494,18 @@ select:focus-visible {
   const openDraft = document.querySelector('#open-draft');
   const draft = form.querySelector('.form-success');
   const message = document.querySelector('#message');
+  const contactEmail = ''; // Указать подтверждённый адрес получателя.
+  if (contactEmail) {
+    form.querySelector('.form-note').textContent = 'Для отправки подтвердите письмо в почтовом приложении.';
+    document.querySelector('#draft-help').textContent = 'Откройте письмо и отправьте его из почтового приложения.';
+    openDraft.textContent = 'Открыть письмо';
+  }
+  function prepareEmail(lines) {
+    const subject = encodeURIComponent('Заявка на расчёт стоимости охраны');
+    const body = lines.join('\r\n');
+    message.value = body;
+    if (contactEmail) openDraft.href = 'mailto:' + contactEmail + '?subject=' + subject + '&body=' + encodeURIComponent(body);
+  }
   const copyNumber = document.querySelector('.copy-number');
   const guide = document.querySelector('.max-guide');
   async function copyText(button,text) {
@@ -1516,14 +1515,12 @@ select:focus-visible {
       await navigator.clipboard.writeText(text);
       button.textContent = 'Скопировано';
     } catch {
-      if (button === openDraft) { message.focus(); message.select(); button.textContent = 'Скопируйте выделенный текст'; }
-      else button.textContent = '+79790101772';
+      button.textContent = '+79790101772';
     }
     clearTimeout(button.timer);
     button.timer = setTimeout(()=>button.textContent=original,3000);
   }
   copyNumber.addEventListener('click',()=>{guide.open=true;copyText(copyNumber,'+79790101772')});
-  openDraft.addEventListener('click',()=>copyText(openDraft,message.value));
   document.querySelectorAll('.objects .object').forEach((el,i)=>el.addEventListener('click',()=>{
     objectType.selectedIndex=i+1; form.classList.remove('is-ready');
   }));
@@ -1603,14 +1600,16 @@ select:focus-visible {
 
     const topicsChosen=Array.from(document.querySelectorAll('.picked h3'),h=>h.textContent);
     if(topicsChosen.length)lines.push('Интересует: '+topicsChosen.join(', '));
-    message.value=lines.join('\n');
+    prepareEmail(lines);
     form.classList.add('is-ready');
     draft.focus();
   });
 
   function returnToForm(reset) {
     form.classList.remove('is-ready');
-    message.value=''; if(reset)document.querySelectorAll('.picked .topic').forEach(b=>b.click());
+    message.value='';
+    if (contactEmail) openDraft.removeAttribute('href');
+    if(reset)document.querySelectorAll('.picked .topic').forEach(b=>b.click());
     if (reset) form.reset();
     nameInput.focus();
   }
