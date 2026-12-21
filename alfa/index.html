@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#141517" name="theme-color"/>
+<meta content="Частная охранная организация «Альфа Охрана Групп», Симферополь. Запросите расчёт по телефону или в MAX. Контакты и сведения о лицензии." name="description"/>
+<meta content="Альфа Охрана Групп — охрана объектов в Крыму" property="og:title"/>
+<meta content="Частная охранная организация «Альфа Охрана Групп», Симферополь. Запросите расчёт по телефону или в MAX. Контакты и сведения о лицензии." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta property="og:image" content="https://mikaelgasparian-ux.github.io/my-first-project/alfa/fleet.webp"/>
+<title>Альфа Охрана Групп — охрана объектов в Крыму</title>
+<link href="logo.webp" rel="icon" type="image/webp"/>
+<style>
+/* styles.css */
+@font-face {
+  font-family: Noto;
+  src: url("regular.woff") format("woff");
+  font-display: swap;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: Noto;
+  src: url("bold.woff") format("woff");
+  font-display: swap;
+  font-weight: 700;
+}
+
+:root {
+  --ink: #f8f7f6;
+  --night: #121212;
+  --panel: #282828;
+  --text-on-dark: #f9f8f6;
+  --muted-on-dark: #bdbcbc;
+  --line-on-dark: #414141;
+  --paper: #121212;
+  --soft: #202020;
+  --muted: #565651;
+  --line: #d7d4ce;
+  --red: #bf1b2b;
+  --red-hover: #9e1221;
+  --signal: #fc6974;
+  --width: 80rem;
+  --gutter: clamp(1.125rem, 4vw, 4.5rem);
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+  --header: 5.25rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1.25rem); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 Noto, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.no-scroll { overflow: hidden; }
+::selection { color: white; background: var(--red); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.07; letter-spacing: -.038em; }
+h2 { font-size: clamp(2.4rem, 4.55vw, 4.65rem); }
+h3 { font-size: 1.5rem; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+img { display: block; width: 100%; }
+svg { display: block; width: 1.5rem; height: 1.5rem; }
+[hidden] { display: none !important; }
+.container { width: min(var(--width), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.section { padding-block: var(--section-pad); }
+
+.skip {
+  position: fixed;
+  inset: .5rem auto auto .5rem;
+  transform: translateY(calc(-100% - 1rem));
+  padding: .65rem 1rem;
+  background: var(--paper);
+  color: var(--text-on-dark);
+  z-index: 20;
+}
+.skip:focus { transform: none; }
+
+.header, .section, .footer {
+  color: var(--text-on-dark);
+  background: var(--night);
+  --muted: var(--muted-on-dark);
+  --line: var(--line-on-dark);
+}
+
+.eyebrow {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow::before { content: ""; flex: 0 0 1.5rem; height: 2px; background: var(--red); }
+.section .eyebrow::before { background: var(--signal); }
+
+.btn {
+  display: inline-flex;
+  min-height: 3.375rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: .1875rem;
+  padding: .75rem 1.25rem;
+  font-size: .9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.btn--primary { background: var(--red); color: white; }
+.btn--primary:hover { background: var(--red-hover); }
+.btn--ghost { color: inherit; border-color: var(--line); background: transparent; }
+.btn--ghost:hover { border-color: currentColor; }
+.btn--block { width: 100%; }
+.btn--sm { min-height: 2.75rem; padding: .55rem 1rem; font-size: .875rem; }
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.header:not(.is-scrolled):not(:has(.nav.open)) { background: transparent; }
+.header.is-scrolled { background: #171717; }
+.header__inner { min-height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; }
+.logo__img { width: auto; height: 3.25rem; object-fit: contain; }
+.footer .logo__img { height: 3.75rem; }
+.nav, .header__actions { display: flex; align-items: center; }
+.nav { gap: clamp(.85rem, 1.85vw, 2rem); }
+.header__actions { gap: clamp(.85rem, 1.45vw, 1.5rem); }
+.nav a, .header__phone { font-size: .875rem; text-decoration: none; }
+.nav a:not(.btn) { color: var(--muted); }
+.nav a:hover, .header__phone:hover { color: var(--text-on-dark); text-decoration: underline; text-underline-offset: .3em; }
+.header__phone { white-space: nowrap; font-weight: 700; }
+.nav .nav__phone, .nav .nav__cta, .burger { display: none; }
+
+.burger {
+  width: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .1875rem;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  flex: none;
+}
+
+.burger span { position: absolute; inset: auto .75rem; height: 2px; background: currentColor; transition: transform .18s ease, opacity .18s ease; }
+.burger span:nth-child(1) { top: .875rem; }
+.burger span:nth-child(2) { top: 1.3125rem; }
+.burger span:nth-child(3) { top: 1.75rem; }
+.burger.active span:nth-child(1) { transform: translateY(.4375rem) rotate(45deg); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: translateY(-.4375rem) rotate(-45deg); }
+
+
+.section-head { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: end; gap: 1.125rem clamp(2rem, 6vw, 7rem); margin-bottom: clamp(2rem, 4.15vw, 4rem); }
+.section-head .eyebrow { grid-column: 1 / -1; }
+.section-head p { color: var(--muted); max-width: 37ch; padding-bottom: .2rem; }
+.cards, .objects { display: grid; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards .card, .object {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background-color .18s ease;
+}
+.cards .card { position: relative; display: flex; flex-direction: column; align-items: start; padding: clamp(1.25rem, 2.85vw, 2.65rem); }
+.cards .card:hover, .cards .card:target { background-color: #1d1718; }
+.cards .card:target::before { content: ""; position: absolute; inset: -1px 0 auto -1px; border-top: 2px solid var(--red); }
+.card__icon { display: grid; place-items: center; width: 2.875rem; height: 2.875rem; background: #341f23; color: var(--signal); }
+.cards h3 { margin-top: 1.25rem; }
+.cards p { margin-top: .7rem; color: var(--muted); }
+
+.bento { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.bento__hero { background: var(--panel); border: 1px solid var(--line); }
+.bento__vehicle { height: auto; }
+.bento__hero-content { padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 1.25rem; border-top: 1px solid var(--line); }
+.bento__hero-content p, .bento__item p { margin-top: .45rem; color: var(--muted); }
+.bento__stat { width: max-content; border-left: 1px solid var(--line); padding-left: 1rem; }
+.bento__stat span { display: block; color: var(--muted); font-size: .8125rem; }
+.bento__stat strong { font-size: clamp(1.4rem, 2.35vw, 2.4rem); color: var(--signal); letter-spacing: -.05em; }
+.bento__list { border-top: 1px solid var(--line); }
+.bento__item { display: grid; grid-template-columns: auto minmax(0, 1fr); padding: 1.1rem 0; gap: .25rem .9rem; border-bottom: 1px solid var(--line); }
+.bento__item .card__icon { grid-row: span 2; background: transparent; border: 1px solid var(--line); color: var(--signal); }
+.bento__item h3 { font-size: 1.25rem; }
+.bento__item p { margin: 0; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
+.step { border-top: 1px solid var(--line); padding: 1.25rem 1rem 0 0; }
+.step__num { display: block; font-size: 2.75rem; line-height: 1; letter-spacing: -.065em; color: var(--signal); font-weight: 700; margin-bottom: 1.2rem; }
+.step h3 { font-size: 1.375rem; }
+.step p { margin-top: .65rem; color: var(--muted); }
+.section--graphite, .section--muted { background: var(--soft); }
+.objects-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+.objects-layout .section-head { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.objects-layout h2 { font-size: clamp(2.35rem, 4vw, 4rem); }
+.objects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.object { display: flex; gap: .8rem; align-items: center; min-height: 4.65rem; padding: .9rem 1rem; font-weight: 700; line-height: 1.35; }
+.object svg { flex: none; color: var(--signal); }
+
+
+.cta__grid { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); gap: clamp(2rem, 7.5vw, 8rem); align-items: start; }
+.cta__info h2 { font-size: clamp(2.5rem, 4.65vw, 4.5rem); margin: 1.125rem 0 1.25rem; }
+.cta__info > p { max-width: 45ch; color: var(--muted); }
+.contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; margin: 2rem 0 0; gap: .75rem 1rem; }
+.contacts li { display: flex; align-items: start; gap: .65rem; padding: .9rem 0; border-top: 1px solid var(--line); min-width: 0; }
+.contacts__icon { color: var(--signal); margin-top: .2rem; flex: none; }
+.contacts__icon svg { width: 1.125rem; height: 1.125rem; }
+.contacts small { display: block; color: var(--muted); font-size: .8125rem; margin-bottom: .1rem; }
+.contacts a, .contacts__value { font-size: .9375rem; overflow-wrap: anywhere; }
+.contacts a { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.contacts a:hover { color: var(--signal); }
+
+.form-card {
+  background: var(--panel);
+  color: var(--text-on-dark);
+  --line: #5a5a5a;
+  --muted: var(--muted-on-dark);
+  color-scheme: dark;
+  border-top: 3px solid var(--red);
+  padding: clamp(1.125rem, 3.4vw, 3rem);
+}
+.form-card h3 { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.form-card__sub { color: var(--muted); margin: .55rem 0 1.5rem; }
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: .875rem; font-weight: 700; margin-bottom: .25rem; }
+.field input, .field select {
+  font-size: 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: .66rem .75rem;
+  background-color: #171717;
+  border: 1px solid var(--line);
+  border-radius: .1875rem;
+}
+.field select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23d0d0d0' stroke-width='1.8'%3E%3Cpath d='m5 7 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .7rem center;
+  background-size: 1.15rem;
+}
+.field__err { display: none; color: #ff9398; font-size: .875rem; margin-top: .25rem; }
+.field.error input { border-color: var(--red); }
+.field.error .field__err, .check.error + .field__err { display: block; }
+.check { display: flex; align-items: center; gap: .65rem; font-size: .875rem; color: var(--muted); cursor: pointer; min-height: 2.75rem; }
+.check input { margin: 0; width: 1.125rem; height: 1.125rem; accent-color: var(--red); flex: none; }
+.check.error { color: #ff9398; }
+.form-body .btn { margin-top: .65rem; }
+.form-note { text-align: center; color: var(--muted); font-size: .875rem; margin: .7rem 0 0; }
+.form-success { display: none; }
+.lead-form.is-ready .form-body { display: none; }
+.lead-form.is-ready .form-success { display: block; }
+.form-success__icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: #341f23; color: var(--signal); margin-bottom: 1rem; }
+.form-success__icon svg { stroke: currentColor; stroke-width: 2; fill: none; }
+.form-success p { margin-block: .7rem 1rem; color: var(--muted); }
+.draft-actions { display: grid; gap: .5rem; }
+.draft-reset { background: none; border: none; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; min-height: 2.75rem; font-size: .875rem; }
+.lead-form.shake { animation: nudge .26s ease; }
+@keyframes nudge { 33% { transform: translateX(3px); } 66% { transform: translateX(-3px); } }
+
+.footer { padding: clamp(2.75rem, 5vw, 4.5rem) 0 1.5rem; border-top: 1px solid var(--line); }
+.footer__grid { display: grid; grid-template-columns: 1.35fr 1fr .9fr 1.15fr; gap: clamp(1.25rem, 4vw, 3.5rem); }
+.footer__brand p { color: var(--muted); font-size: .875rem; margin-top: 1.125rem; max-width: 30ch; }
+.footer__col h4 { letter-spacing: -.01em; margin-bottom: .65rem; }
+.footer__col a, .footer__contact { display: block; margin-top: .3rem; padding: .15rem 0; font-size: .875rem; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
+.footer__col a:hover { color: white; text-decoration: underline; }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; color: var(--muted); font-size: .8125rem; padding-top: 1.125rem; margin-top: 2rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 70rem) {
+  .header__cta { display: none; }
+  .bento__hero-content { grid-template-columns: minmax(0, 1fr); }
+  .bento__stat { border-left: 0; padding: .65rem 0 0; border-top: 1px solid var(--line); width: auto; }
+}
+
+@media (max-width: 64rem) {
+  :root { --header: 4.5rem; }
+  .nav { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+  .header__inner { flex-wrap: wrap; padding-block: .65rem; }
+  .menu-enabled .header__inner { flex-wrap: nowrap; padding-block: 0; }
+  .menu-enabled .burger { display: block; }
+  .menu-enabled .nav { display: none; }
+  .menu-enabled .nav.open {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: start;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    max-height: calc(100dvh - var(--header) - 1px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    gap: 0;
+    padding: .5rem var(--gutter) 1.25rem;
+    background: var(--night);
+    box-shadow: 0 100vh 0 100vh rgb(0 0 0 / .55);
+  }
+  .nav.open a { flex-shrink: 0; }
+  .nav.open a:not(.btn) { display: flex; align-items: center; min-height: 3rem; padding: .65rem 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .nav.open .nav__phone { display: flex; }
+  .nav.open .nav__cta { display: inline-flex; margin-top: .75rem; }
+  .objects-layout { gap: 1.5rem; }
+  .objects-layout h2, .cta__info h2 { overflow-wrap: anywhere; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.75rem; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contacts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+}
+
+@media (max-width: 45rem) {
+  .section-head, .bento, .objects-layout, .cta__grid { grid-template-columns: minmax(0, 1fr); }
+  h2, .objects-layout h2, .cta__info h2 { font-size: clamp(1.9rem, 6vw, 2.5rem); }
+  .section-head { gap: .8rem; }
+  .contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .85rem; }
+  .bento__hero-content { grid-template-columns: minmax(0, 1fr) max-content; }
+  .bento__stat { padding: 0 0 0 .75rem; border-top: 0; border-left: 1px solid var(--line); }
+}
+
+@media (max-width: 30rem) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards .card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .3rem .875rem; }
+  .cards .card__icon { grid-row: span 2; width: 2.375rem; height: 2.375rem; }
+  .cards .card__icon svg { width: 1.25rem; height: 1.25rem; }
+  .cards h3 { font-size: 1.25rem; margin-top: 0; }
+  .cards p { margin: 0; }
+  .bento__hero-content { grid-template-columns: minmax(0, 1fr); }
+  .bento__stat { border-left: 0; border-top: 1px solid var(--line); padding: .65rem 0 0; }
+  .step { padding-right: 0; }
+  .step h3 { font-size: 1.2rem; }
+  .objects { grid-template-columns: minmax(0, 1fr); }
+  .object { min-height: 3.5rem; font-size: .9375rem; gap: .65rem; padding-inline: .75rem; }
+  .object svg { width: 1.25rem; height: 1.25rem; }
+}
+
+@media (max-width: 22rem) {
+  .contacts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+
+/* motion.css */
+:root { --motion-out: cubic-bezier(.16, 1, .3, 1); }
+
+.scroll-progress {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.cards .card { isolation: isolate; }
+.cards .card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle 13rem at var(--light-x, 50%) var(--light-y, 50%), rgb(175 42 57 / .38), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.cards .card__icon svg { transform-origin: center; }
+.bento__frame { position: relative; overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .section .reveal.in:not(.steps) {
+    animation: lift-in .62s var(--motion-out) var(--entry-delay, 0ms);
+  }
+
+  .step { position: relative; }
+  .step::before {
+    content: "";
+    position: absolute;
+    height: 2px;
+    inset: -1px 0 auto;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .steps.in .step::before { animation: connect-step .52s var(--motion-out) var(--entry-delay, 0ms) both; }
+
+  :not(.hero__cta) > .btn--primary { position: relative; isolation: isolate; }
+  :not(.hero__cta) > .btn--primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 18%, rgb(255 235 238 / .25) 48%, transparent 76%);
+    clip-path: inset(0);
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  :not(.hero__cta) > .btn--primary:is(:hover, :focus-visible)::after { animation: button-light .63s ease-out; }
+  .cards .card::after { transition: opacity .26s ease; }
+  .cards .card__icon svg { transition: transform .48s var(--motion-out); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cards .card:hover::after { opacity: .72; }
+  .cards .card:hover h3 { color: var(--signal); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cards .card:hover .card__icon svg { transform: scale(1.17) rotate(-8deg); }
+}
+
+@keyframes lift-in {
+  from { opacity: .78; transform: translate3d(0, .8rem, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes connect-step {
+  to { transform: scaleX(1); }
+}
+
+@keyframes button-light {
+  from { opacity: 0; background-position: 100% 0; }
+  28%, 72% { opacity: 1; }
+  to { opacity: 0; background-position: 0 0; }
+}
+
+/* original-hero.css */
+.hero, .marquee {
+  --bg: #090c0f;
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .15);
+  --text: #eef2f5;
+  --muted: #94a1ac;
+  --accent: #e60000;
+  --accent-2: #ff3b3b;
+  --grad: linear-gradient(115deg, #b30000 0%, #e60000 55%, #ff3b3b 100%);
+  --green: #3ddc84;
+  --ease: cubic-bezier(.22, .8, .26, 1);
+  font-family: Noto, system-ui, sans-serif;
+}
+
+.hero {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.hero h1 {
+  font-family: Noto, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.hero .badge { max-width: 100%; }
+.hero .badge::before { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .reveal.in { animation: hero-appear .8s var(--ease) var(--entry-delay, 0ms); }
+}
+
+@keyframes hero-appear {
+  from { opacity: .76; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:600;color:#c8d1d9;backdrop-filter:blur(6px)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(61,220,132,.15);animation:pulseDot 2.4s infinite}
+
+.hero .btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 30px;min-height:0;border-radius:999px;border:1px solid transparent;overflow:hidden;
+  font-weight:700;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s,border-color .3s,color .3s;
+}
+.hero .btn svg{width:18px;height:18px;transition:transform .3s var(--ease);flex:none}
+.hero .btn:hover svg{transform:translateX(4px)}
+.hero .btn--primary{background:var(--grad);color:#fff;box-shadow:0 14px 40px -14px rgba(230,0,0,.75),inset 0 1px 0 rgba(255,255,255,.2)}
+.hero .btn--primary:hover{transform:translateY(-2px);box-shadow:0 22px 50px -16px rgba(230,0,0,.9),inset 0 1px 0 rgba(255,255,255,.2)}
+.hero .btn--primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgba(255,255,255,.3) 50%,transparent 75%);transform:translateX(-130%);transition:transform .7s var(--ease);pointer-events:none}
+.hero .btn--primary:hover::after{transform:translateX(130%)}
+.hero .btn--ghost{background:rgba(255,255,255,.03);border-color:var(--line-strong);color:var(--text)}
+.hero .btn--ghost:hover{border-color:rgba(230,0,0,.5);background:rgba(230,0,0,.08);transform:translateY(-2px)}
+
+.hero{
+  position:relative;
+  padding:52px 0 0;
+  margin-top:calc(-1 * var(--header) - 1px);
+  overflow:hidden;
+  isolation:isolate;
+  min-height:88vh;
+  display:flex;
+  align-items:center;
+}
+.hero__bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.06);animation:bgDrift 28s ease-in-out infinite alternate}
+.hero__bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(9,12,15,.97) 0%,rgba(9,12,15,.9) 34%,rgba(9,12,15,.55) 58%,rgba(9,12,15,.32) 100%),
+    linear-gradient(180deg,rgba(9,12,15,.9) 0%,rgba(9,12,15,.2) 34%,rgba(9,12,15,.5) 74%,var(--bg) 100%);
+}
+.hero__inner{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap:40px;
+  align-items:center;
+  width:min(1140px, calc(100% - var(--gutter) * 2));
+  margin: 0 auto;
+  min-height: calc(88vh - 52px);
+}
+
+.hero__content{position:relative;z-index:2}
+.hero h1{font-size:clamp(2rem,4.4vw,3.5rem);margin-top:24px;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(9,12,15,.6)}
+.hero__lead{margin:24px 0 34px;color:#a9b5c0;font-size:clamp(1rem,1.2vw,1.12rem);max-width:58ch}
+.hero__cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero__visual{
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  align-self:stretch;
+  height:100%;
+}
+.guard{
+  position:relative;
+  transform:translateY(-80px);
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+}
+.guard::before{
+  content:"";position:absolute;bottom:4%;left:50%;transform:translateX(-50%);
+  width:88%;aspect-ratio:1/.9;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 62%,rgba(230,0,0,.3),rgba(230,0,0,.06) 45%,transparent 68%);
+  filter:blur(28px);pointer-events:none;animation:halo 8s ease-in-out infinite;
+}
+.guard::after{
+  content:"";position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);
+  width:64%;height:34px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 72%);
+  filter:blur(12px);pointer-events:none;
+}
+.guard__img{
+  position:relative;
+  z-index:2;
+  display:block;
+  width:auto;
+  max-width:100%;
+  height:100%;
+  max-height:calc(88vh - 52px);
+  object-fit:contain;
+  object-position:bottom center;
+  filter:drop-shadow(0 40px 55px rgba(0,0,0,.65)) saturate(1.02) contrast(1.03);
+  animation:guardSway 6s ease-in-out infinite;
+  margin-bottom: -1px;
+}
+.chip{
+  position:absolute;
+  z-index:1;
+  display:flex;align-items:center;gap:12px;white-space:nowrap;
+  padding:12px 16px;border-radius:14px;border:1px solid var(--line);
+  background:rgba(13,18,23,.82);backdrop-filter:blur(12px);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9);animation:float 6s ease-in-out infinite;
+}
+.chip b{display:block;font-size:12.5px;font-weight:700;line-height:1.3}
+.chip small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.chip--a{top:30%;left:-8%;} 
+.chip__dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:none;animation:blink 3.2s infinite}
+.marquee{border-block:1px solid var(--line);background:#181818;overflow:hidden;padding:18px 0; position:relative; z-index:2; margin-top:-80px;}
+.marquee__track{display:flex;width:max-content;animation:marquee 40s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__group{display:flex;gap:52px;padding-right:52px}
+.marquee__item{display:inline-flex;align-items:center;gap:12px;color:#9aa6b1;font-size:13px;font-weight:700;white-space:nowrap;text-transform:uppercase;letter-spacing:.14em}
+.marquee__item::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);flex:none}
+
+
+@keyframes halo{0%,100%{opacity:1;transform:translateX(-50%) scale(1)}50%{opacity:.55;transform:translateX(-50%) scale(1.06)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(61,220,132,.5)}50%{box-shadow:0 0 0 6px rgba(61,220,132,0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes bgDrift{from{transform:scale(1.06) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+@keyframes guardSway{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+
+@media (max-width: 1080px) {
+  .marquee { margin-top: 0; }
+  .hero { min-height: auto; padding: 120px 0 0; display: block; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; min-height: auto; }
+  .hero__content { order: 1; }
+  .hero__visual { order: 2; height: auto; }
+  .guard { transform: none; height: auto; }
+  .guard__img { max-height: 60vh; height: auto; }
+  .guard::before { display: none; }
+  .chip--a { left: 0; }
+  .hero__bg img { object-position: 62% center; }
+  .hero__bg::after { background: linear-gradient(180deg,rgba(9,12,15,.95) 0%,rgba(9,12,15,.85) 42%,rgba(9,12,15,.6) 68%,var(--bg) 100%); }
+}
+
+@media (max-width: 45rem) {
+  .hero { padding: calc(var(--header) + 1.5rem) 0 1.5rem; }
+  .hero__inner { gap: 1.25rem; }
+  .hero h1 { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+  .hero__lead { margin: 1rem 0 1.5rem; }
+  .guard { width: min(400px, 100%); }
+  .guard__img { max-height: min(46svh, 25rem); }
+  .chip--a { top: 10%; left: 0; }
+}
+
+@media (max-width: 600px) {
+  .hero__cta { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero__cta .btn { min-height: 3rem; padding-inline: .75rem; white-space: normal; }
+  .guard { width: min(340px, 100%); }
+  .guard__img { max-height: min(40svh, 21rem); animation: none; }
+  .chip { padding: 9px 12px; gap: 9px; }
+  .chip b { font-size: 11px; }
+  .chip small { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { width: auto; }
+  .marquee__group { flex-wrap: wrap; justify-content: center; padding-inline: var(--gutter); gap: .65rem 1.25rem; }
+  .marquee__group[aria-hidden="true"] { display: none; }
+}
+
+/* gallery.css */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--line);
+}
+
+.gallery-tile {
+  position: relative;
+  grid-column: span 4;
+  min-width: 0;
+  width: 100%;
+  display: grid;
+  align-items: end;
+  min-height: 19rem;
+  aspect-ratio: 1.18;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  text-decoration: none;
+  background: var(--panel);
+}
+
+.gallery-tile:first-child { grid-column: span 6; aspect-ratio: auto; }
+.gallery-tile:nth-child(n + 4) { grid-column: span 7; aspect-ratio: 1.65; }
+.gallery-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.gallery-tile::before {
+  content: "";
+  position: absolute;
+  inset: 28% 0 0;
+  z-index: 1;
+  background: linear-gradient(transparent, rgb(0 0 0 / .9));
+  pointer-events: none;
+}
+.gallery-tile:focus-visible { z-index: 3; outline-offset: -4px; }
+
+.gallery-tile__caption {
+  position: relative;
+  z-index: 2;
+  max-width: calc(100% - 4.5rem);
+  margin: clamp(.85rem, 2vw, 1.5rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.gallery-tile__expand {
+  position: absolute;
+  z-index: 2;
+  inset: auto clamp(.85rem, 2vw, 1.5rem) clamp(.85rem, 2vw, 1.5rem) auto;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  font: 1.35rem/1 system-ui, sans-serif;
+  border: 1px solid rgb(255 255 255 / .55);
+  background: rgb(0 0 0 / .35);
+}
+.gallery-tile:is(:hover, :focus-visible) .gallery-tile__expand { background: var(--red); border-color: var(--red); }
+
+body:has(.gallery-viewer[open]) { overflow: hidden; }
+.gallery-viewer {
+  width: min(94vw, 79rem);
+  max-width: none;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: clamp(.65rem, 2vw, 1.45rem);
+  border: 1px solid var(--line);
+  background: #171717;
+  color: var(--text-on-dark);
+}
+.gallery-viewer:not([open]) { display: none; }
+.gallery-viewer::backdrop { background: rgb(0 0 0 / .87); }
+.gallery-viewer__image { width: 100%; max-height: 67dvh; object-fit: contain; background: #0c0c0c; touch-action: pan-y pinch-zoom; }
+.gallery-viewer__caption { margin-top: .75rem; font-size: 1.05rem; font-weight: 700; }
+.gallery-viewer__controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.gallery-viewer__controls form { margin-inline-start: auto; }
+
+@media (max-width: 64rem) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery-tile, .gallery-tile:nth-child(n + 4) { grid-column: auto; min-height: 13rem; aspect-ratio: 1.35; }
+  .gallery-tile:first-child { grid-column: 1 / -1; aspect-ratio: 1.7; }
+}
+
+@media (max-width: 32rem) {
+  .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+  .gallery-tile, .gallery-tile:first-child, .gallery-tile:nth-child(n + 4) { min-height: 0; aspect-ratio: 1.5; }
+  .gallery-viewer__controls form { margin-inline-start: 0; }
+  .gallery-viewer__controls .btn { padding-inline: .85rem; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gallery-tile img { transition: transform .6s var(--motion-out); }
+  .gallery-tile:is(:hover, :focus-visible) img { transform: scale(1.055); }
+}
+
+/* Open a full-width frame from its fragment link when the viewer is unavailable. */
+.gallery-grid .gallery-tile:target { grid-column: 1 / -1; aspect-ratio: 1.5; }
+.gallery-grid .gallery-tile:target img { object-fit: contain; }
+
+/* Calls to action and directions */
+.section-action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem 1.5rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.section-action p { color: var(--muted); max-width: 46ch; }
+.section-action .btn { max-width: 100%; }
+.contacts a.map-link, .footer__col a.map-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.contacts a.map-link:hover, .footer__col a.map-link:hover { color: var(--signal); }
+@media (max-width: 30rem) {
+  .section-action .btn { width: 100%; }
+}
+
+
+/* ===== ENHANCEMENTS: stronger effects while keeping original design ===== */
+
+/* Softer ambient depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 75% -10%, rgba(191, 27, 43, 0.09), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 70%, rgba(80, 100, 180, 0.04), transparent 50%);
+}
+
+main, footer, .marquee {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stronger header glass on scroll */
+.header.is-scrolled {
+  background: rgba(18, 18, 18, 0.82) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 8px 32px rgba(0,0,0,0.25) !important;
+}
+
+/* Hero title glow */
+.hero h1 .grad,
+.hero .grad {
+  text-shadow: 0 0 40px rgba(252, 105, 116, 0.25);
+}
+
+/* Cards: richer hover lift + glow */
+.cards .card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease !important;
+}
+.cards .card:hover {
+  transform: translateY(-8px) scale(1.01) !important;
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.35),
+    0 0 0 1px rgba(191, 27, 43, 0.25),
+    0 0 40px rgba(191, 27, 43, 0.12) !important;
+}
+
+/* Bento items hover */
+.bento .card,
+.bento__item {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease !important;
+}
+.bento .card:hover,
+.bento__item:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 16px 36px rgba(0,0,0,0.3) !important;
+}
+
+/* Process steps */
+.steps .step,
+[class*="step"] {
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* Buttons: stronger press + glow */
+.btn--primary {
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+.btn--primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 28px rgba(191, 27, 43, 0.45) !important;
+  filter: brightness(1.08);
+}
+.btn--primary:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* Logo subtle pulse */
+.logo__img,
+.logo img {
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.logo:hover .logo__img,
+.logo:hover img {
+  filter: drop-shadow(0 0 12px rgba(191, 27, 43, 0.5));
+  transform: scale(1.04);
+}
+
+/* Gallery tiles stronger zoom */
+.gallery-tile img,
+.gallery-tile__image {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.gallery-tile:hover img,
+.gallery-tile:hover .gallery-tile__image {
+  transform: scale(1.07) !important;
+}
+
+/* Smooth reveal improvements */
+.reveal {
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.reveal:not(.in) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee slightly slower + softer */
+.marquee__track {
+  animation-duration: 40s !important;
+}
+
+/* Object chips / tags hover */
+.objects a,
+.object-chip,
+[class*="object"] a {
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease !important;
+}
+
+/* Focus rings for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--signal, #fc6974);
+  outline-offset: 3px;
+}
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .cards .card:hover,
+  .bento .card:hover,
+  .btn--primary:hover {
+    transform: none !important;
+  }
+  .reveal {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+@media (max-width: 64rem) {
+  .btn { min-height: 3rem; }
+  .menu-enabled .header__phone, .header__cta { display: none; }
+}
+
+@media (max-width: 45rem), (max-width: 64rem) and (max-height: 32rem) and (pointer: coarse) {
+  .footer { padding: .875rem 0 max(.875rem, env(safe-area-inset-bottom)); }
+  .footer__grid {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .footer .logo { min-height: 2.75rem; }
+  .footer .logo__img { height: 2.5rem; }
+  .footer__brand p,
+  .footer__nav,
+  .footer__col h4,
+  .footer__contact,
+  .footer__col .map-link,
+  .footer__tagline { display: none; }
+  .footer__col a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: .25rem 0;
+  }
+  .footer__col a[href^="tel:"] { color: var(--text-on-dark); font-weight: 700; }
+  .footer__bottom { margin-top: .5rem; padding-top: .75rem; font-size: .75rem; }
+}
+
+@media (max-width: 32rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+}
+
+
+.logo__img{clip-path:circle(47% at 50% 49.8%);scale:1.06}
+.bento__hero-content{grid-template-columns:1fr}
+.bento__vehicle{width:100%;display:block}
+.bento__item p,.bento__item h3,.object span{overflow-wrap:anywhere}
+.company-phone{display:inline-block;font-size:clamp(1.25rem,2.4vw,2rem);font-weight:700;margin-top:1.1rem;letter-spacing:-.03em}
+.company-phone:hover,.max-guide a,.max-guide summary:hover,.object:hover{color:var(--signal)}
+.copy-number,.topic{cursor:pointer;font-weight:700;background:transparent;border:0;color:var(--signal);font-size:.92rem;padding:0;text-align:left;min-height:44px}
+.topic{grid-column:2;justify-self:start;margin-top:auto;padding-top:.7rem}
+.cards .card.picked{background:#271819;box-shadow:inset 0 -2px var(--red)}
+.topic[aria-pressed=false]:after{content:" ＋"}
+.max-guide{font-size:.88rem;color:var(--muted);max-width:37ch;overflow-wrap:anywhere}
+.max-guide summary{cursor:pointer;padding-bottom:.5rem}
+#message{font:inherit;width:100%;background:#141517;color:white;resize:vertical;padding:.8rem;border:1px solid var(--line);border-radius:.7rem;margin-bottom:.75rem}
+#message:focus{outline:2px solid var(--signal)}
+.draft-actions .btn{white-space:normal;text-align:center;padding-inline:.65rem}
+@media(max-width:420px){.hero .btn{font-size:.85rem}.object{gap:.4rem;font-size:.82rem}}
+@media(prefers-reduced-motion: reduce){.reveal:not(.in){opacity:1;transform:none}.marquee__track{animation:none!important}}
+</style>
+<noscript><style>.reveal:not(.in){opacity:1;transform:none}.form-card__sub{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#top">Перейти к содержанию</a>
+<header class="header" id="header">
+<div aria-hidden="true" class="scroll-progress"></div>
+<div class="container header__inner">
+<a aria-label="Альфа Охрана Групп — на главную" class="logo" href="#top">
+<img alt="" class="logo__img" height="52" src="logo.webp" width="52"/>
+</a>
+<nav aria-label="Основная навигация" class="nav" id="nav">
+<a href="#services">Задачи</a>
+<a href="#advantages">О компании</a>
+<a href="#process">Как работаем</a>
+<a href="#objects">Объекты</a>
+<a href="#gallery">Галерея</a>
+<a href="#contact">Контакты</a>
+<a class="nav__phone" href="tel:+79790101772">+7 979 01 01 772</a>
+<a class="btn btn--primary btn--sm nav__cta" href="#contact">Заказать охрану</a>
+</nav>
+<div class="header__actions">
+<a class="header__phone" href="tel:+79790101772">+7 979 01 01 772</a>
+<a class="btn btn--primary btn--sm header__cta" href="#contact">Заказать охрану</a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Открыть меню" class="burger" id="burger">
+<span></span><span></span><span></span>
+</button>
+</div>
+</div>
+</header>
+<main id="top" tabindex="-1">
+<section aria-labelledby="hero-title" class="hero">
+<div aria-hidden="true" class="hero__bg">
+<img alt="" decoding="async" fetchpriority="high" height="941" src="bg.webp" width="1672"/>
+</div>
+<div class="container hero__inner">
+<div class="hero__content">
+<div class="badge reveal">Частная охранная организация</div>
+<h1 class="reveal" data-delay="80" id="hero-title">Охрана объектов <span class="grad">в Крыму</span></h1>
+<p class="hero__lead reveal" data-delay="150">«Альфа Охрана Групп» · Симферополь. Расскажите, что нужно защитить и где находится объект. Обсудим условия охраны и рассчитаем стоимость.</p>
+<div class="hero__cta reveal" data-delay="220">
+<a class="btn btn--primary" href="#contact">
+            Запросить расчёт
+            <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</a>
+<a class="btn btn--ghost" href="#services">Выбрать задачу</a>
+</div>
+</div>
+<div class="hero__visual reveal" data-delay="180">
+<div class="guard">
+<div class="chip chip--a">
+<span class="chip__dot"></span>
+<div><b>Лицензия ЧОО</b><small>№ Л056-00106-91/08172933</small></div>
+</div>
+<img alt="Иллюстрация сотрудника охраны" class="guard__img" decoding="async" height="1310" src="guard.webp" width="1200"/>
+</div>
+</div>
+</div>
+</section>
+<div aria-label="Условия охраны" class="marquee" role="region">
+<div class="marquee__track">
+<div class="marquee__group"><span class="marquee__item">Симферополь</span><span class="marquee__item">Альфа Охрана Групп</span><span class="marquee__item">Частная охранная организация</span><span class="marquee__item">Лицензия ЧОО</span><span class="marquee__item">Связь в MAX</span><span class="marquee__item">+7 979 01 01 772</span></div>
+<div aria-hidden="true" class="marquee__group"><span class="marquee__item">Симферополь</span><span class="marquee__item">Альфа Охрана Групп</span><span class="marquee__item">Частная охранная организация</span><span class="marquee__item">Лицензия ЧОО</span><span class="marquee__item">Связь в MAX</span><span class="marquee__item">+7 979 01 01 772</span></div>
+</div>
+</div>
+<section class="section" id="services">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow">Задачи</span>
+<h2>Что важно для вашего объекта?</h2>
+<p>Выберите, что хотите обсудить. Доступность услуг зависит от адреса и особенностей объекта.</p>
+</div>
+<div class="cards" data-stagger="">
+<article class="card" id="physical">
+<div class="card__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+</div>
+<h3>Охрана на объекте</h3><p>Где нужен пост охраны? Укажите входы, часы работы и участки, которые требуют внимания.</p>
+</article>
+<article class="card" id="monitoring">
+<div class="card__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="2"></circle><path d="M16.24 7.76a6 6 0 0 1 0 8.49"></path><path d="M7.76 16.24a6 6 0 0 1 0-8.49"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M4.93 19.07a10 10 0 0 1 0-14.14"></path></svg>
+</div>
+<h3>Контроль доступа</h3><p>Кто проходит на территорию и кто выдаёт пропуска? Уточните порядок доступа для сотрудников, гостей и транспорта.</p>
+</article>
+<article class="card" id="response">
+<div class="card__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+</div>
+<h3>Реагирование на тревогу</h3><p>Укажите адрес и тип сигнализации. Уточним, какие варианты реагирования доступны в вашем районе.</p>
+</article>
+<article class="card" id="events">
+<div class="card__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+</div>
+<h3>Мероприятия</h3><p>Назовите дату, площадку и число гостей. Отдельно обсудим вход по спискам и доступ в служебные зоны.</p>
+</article>
+<article class="card" id="video">
+<div class="card__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect height="14" rx="2" width="15" x="1" y="5"></rect></svg>
+</div>
+<h3>Видеонаблюдение</h3><p>Какие участки важно видеть? Отметьте входы, кассы, зоны погрузки и расположение действующих камер.</p>
+</article>
+<article class="card" id="installation">
+<div class="card__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+</div>
+<h3>Системы безопасности</h3><p>Расскажите, что уже установлено на объекте. Это поможет учесть сигнализацию, домофоны и тревожные кнопки.</p>
+</article>
+</div>
+<div class="section-action">
+<p>Выберите задачи для заявки или обсудите их по телефону.</p>
+<a class="btn btn--primary" href="#contact">Подобрать охрану</a>
+</div>
+</div>
+</section>
+<section class="section section--graphite" id="advantages">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow">О компании</span>
+<h2>Альфа Охрана Групп</h2>
+<p>Лицензия на частную охранную деятельность и реквизиты организации.</p>
+</div>
+<div class="bento">
+<article class="card bento__hero">
+<div class="bento__frame reveal">
+<img alt="Рекламная иллюстрация автомобиля «Альфа Охрана Групп»" class="bento__vehicle" loading="lazy" height="887" src="fleet.webp" width="1774"/>
+</div>
+<div class="bento__hero-content">
+<div>
+<h3>ООО «ЧОО „Альфа Охрана Групп“»</h3><p>Частная охранная организация, Симферополь. Связаться с нами можно по телефону или в MAX.</p><a class="company-phone" href="tel:+79790101772">+7 979 01 01 772</a>
+</div>
+
+</div>
+</article>
+<div class="bento__list" data-stagger="">
+<article class="card bento__item">
+<div class="card__icon card__icon--sm">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="8" r="6"></circle><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"></path></svg>
+</div>
+<h3>Лицензия на частную охранную деятельность</h3><p>№ Л056-00106-91/08172933</p>
+</article>
+<article class="card bento__item">
+<div class="card__icon card__icon--sm">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+</div>
+<h3>Срок действия</h3><p>С 13 ноября 2026 года по 13 ноября 2031 года</p>
+</article>
+<article class="card bento__item">
+<div class="card__icon card__icon--sm">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="11" rx="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+</div>
+<h3>Кем выдана</h3><p>Главное управление Росгвардии по Республике Крым и г. Севастополю</p>
+</article>
+<article class="card bento__item">
+<div class="card__icon card__icon--sm">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+</div>
+<h3>Регистрационные данные</h3><p>ИНН 9106019495 · КПП 910601001<br>ОГРН 1259100016746</p>
+</article>
+<article class="card bento__item">
+<div class="card__icon card__icon--sm">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+</div>
+<h3>Директор</h3><p>Любченко Владимир Николаевич</p>
+</article>
+</div>
+</div>
+</div>
+<!-- Optional director profile. Add a portrait and approved biography only when identity and permission to publish are confirmed. -->
+</section>
+<section class="section" id="process">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow">Как работаем</span>
+<h2>От обращения до договора</h2>
+<p>Для первого разговора достаточно знать адрес и назначение объекта.</p>
+</div>
+<div class="steps reveal" data-stagger="">
+<article class="step">
+<span class="step__num">01</span>
+<h3>Обращение</h3><p>Позвоните или напишите в MAX. Укажите населённый пункт и тип объекта.</p>
+</article>
+<article class="step">
+<span class="step__num">02</span>
+<h3>Задачи</h3><p>Обсудим планировку, график работы и правила доступа на территорию.</p>
+</article>
+<article class="step">
+<span class="step__num">03</span>
+<h3>Расчёт</h3><p>Уточним подходящий формат охраны и согласуем стоимость с учётом ваших требований.</p>
+</article>
+<article class="step">
+<span class="step__num">04</span>
+<h3>Договор</h3><p>Зафиксируем состав услуг, обязанности сторон и дату начала работы.</p>
+</article>
+</div>
+<div class="section-action">
+<p>Обсудим, как быстро организовать охрану на вашем объекте.</p>
+<a class="btn btn--ghost" href="tel:+79790101772">Позвонить и обсудить объект</a>
+</div>
+</div>
+</section>
+<section class="section section--muted" id="objects">
+<div class="container objects-layout">
+<div class="section-head reveal">
+<span class="eyebrow">Объекты</span>
+<h2>Какой объект нужно охранять?</h2>
+<p>Выберите тип объекта, чтобы указать его в заявке. Если вашего варианта нет в списке, выберите «Другое» в форме.</p>
+</div>
+<div class="objects" data-stagger="">
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="20" rx="2" width="16" x="4" y="2"></rect><line x1="9" x2="9" y1="22" y2="18"></line><line x1="15" x2="15" y1="22" y2="18"></line><line x1="8" x2="10" y1="6" y2="6"></line><line x1="14" x2="16" y1="6" y2="6"></line><line x1="8" x2="10" y1="10" y2="10"></line><line x1="14" x2="16" y1="10" y2="10"></line><line x1="8" x2="10" y1="14" y2="14"></line><line x1="14" x2="16" y1="14" y2="14"></line></svg>
+<span>Бизнес-центры</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" x2="21" y1="6" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+<span>Магазины и ТЦ</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" x2="12" y1="22.08" y2="12"></line></svg>
+<span>Склады и терминалы</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+<span>Стройплощадки</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+<span>Загородные дома</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="4"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+<span>Мероприятия</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="13" width="15" x="1" y="3"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+<span>АЗС и автосалоны</span>
+</a>
+<a class="object" href="#contact">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><rect height="16" rx="2" width="22" x="1" y="4"></rect><line x1="1" x2="23" y1="10" y2="10"></line></svg>
+<span>Банки и офисы</span>
+</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="gallery-title" class="section" id="gallery">
+<div class="container">
+<div class="section-head reveal">
+<span class="eyebrow">Галерея</span>
+<h2 id="gallery-title">Объект и территория</h2>
+<p>На фото — автомобиль компании. Остальные изображения иллюстрируют возможные задачи охраны.</p>
+</div>
+<div class="gallery-grid" data-stagger="">
+<a class="gallery-tile" href="#gallery-photo-1" id="gallery-photo-1">
+<img alt="Охранник у стеклянного входа в офисное здание" loading="lazy" decoding="async" height="960" src="post.webp" width="1440"/>
+<span class="gallery-tile__caption">Пост охраны</span>
+<span aria-hidden="true" class="gallery-tile__expand">+</span>
+</a>
+<a class="gallery-tile" href="#gallery-photo-2" id="gallery-photo-2">
+<img alt="Оператор за мониторами с видами входов и территории" loading="lazy" decoding="async" height="960" src="desk.webp" width="1440"/>
+<span class="gallery-tile__caption">Пульт наблюдения</span>
+<span aria-hidden="true" class="gallery-tile__expand">+</span>
+</a>
+<a class="gallery-tile" href="#gallery-photo-3" id="gallery-photo-3">
+<img alt="Уличная камера под навесом у входа на объект" loading="lazy" decoding="async" height="960" src="camera.webp" width="1440"/>
+<span class="gallery-tile__caption">Камера периметра</span>
+<span aria-hidden="true" class="gallery-tile__expand">+</span>
+</a>
+<a class="gallery-tile" href="#gallery-photo-4" id="gallery-photo-4">
+<img alt="Сотрудник охраны у входа на мероприятие" loading="lazy" decoding="async" height="960" src="event.webp" width="1440"/>
+<span class="gallery-tile__caption">Охрана мероприятий</span>
+<span aria-hidden="true" class="gallery-tile__expand">+</span>
+</a>
+<a class="gallery-tile" href="#gallery-photo-5" id="gallery-photo-5">
+<img alt="Автомобиль «Альфа» с фирменной символикой" height="851" src="day.webp" width="1920"/>
+<span class="gallery-tile__caption">Автомобиль компании</span>
+<span aria-hidden="true" class="gallery-tile__expand">+</span>
+</a>
+</div>
+<div class="section-action">
+<p>Подготовим расчёт под ваш объект или мероприятие.</p>
+<a class="btn btn--primary" href="#contact">Запросить расчёт</a>
+</div>
+</div>
+<dialog aria-label="Просмотр галереи" class="gallery-viewer">
+<figure>
+<img alt="" class="gallery-viewer__image"/>
+<figcaption aria-live="polite" class="gallery-viewer__caption"></figcaption>
+</figure>
+<div class="gallery-viewer__controls">
+<button class="btn btn--ghost btn--sm" data-previous="" type="button">Назад</button>
+<button class="btn btn--ghost btn--sm" data-next="" type="button">Далее</button>
+<form method="dialog"><button autofocus="" class="btn btn--ghost btn--sm" type="submit">Закрыть</button></form>
+</div>
+</dialog>
+</section>
+<section class="section section--cta section--graphite" id="contact">
+<div class="container">
+<div class="cta__grid">
+<div class="cta__info reveal">
+<span class="eyebrow">Контакты</span>
+<h2>Рассчитаем стоимость охраны вашего объекта</h2>
+<p>Позвоните нам или подготовьте сообщение для MAX. Чтобы уточнить условия, укажите, в каком городе находится объект.</p>
+<ul class="contacts">
+<li>
+<span class="contacts__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</span>
+<div>
+<small>Телефон и MAX</small>
+<a href="tel:+79790101772">+7 979 01 01 772</a>
+</div>
+</li>
+<li>
+<span class="contacts__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+</span>
+<div>
+<small>Написать в MAX</small>
+<button type="button" class="copy-number">Скопировать номер для MAX</button>
+<details class="max-guide"><summary>Как написать?</summary>Найдите +79790101772 в контактах MAX и отправьте сообщение компании «Альфа». Если поиск не дал результатов, позвоните нам.<br><a href="https://web.max.ru/" target="_blank" rel="noopener noreferrer">Открыть MAX в браузере ↗</a></details>
+</div></li>
+<li>
+<span class="contacts__icon">
+<svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</span>
+<div>
+<small>Юридический адрес</small><span class="contacts__value">295000, Республика Крым, Симферополь,<br>ул. Петропавловская, зд. 12, пом. 33</span></div></li></ul>
+</div>
+<div class="form-card reveal" data-delay="120">
+<div class="form-card__inner">
+<h3>Заявка для MAX</h3>
+<p class="form-card__sub">Заполните форму, затем скопируйте готовый текст и отправьте его в MAX.</p>
+<noscript><a href="tel:+79790101772">Позвонить в компанию</a></noscript>
+<form class="lead-form" hidden="" id="lead-form" novalidate="">
+<div class="form-body">
+<div class="field">
+<label for="name">Ваше имя</label>
+<input aria-describedby="name-error" autocomplete="name" id="name" name="name" placeholder="Как к вам обращаться" required="" type="text"/>
+<span class="field__err" id="name-error">Укажите имя</span>
+</div>
+<div class="field">
+<label for="phone">Телефон</label>
+<input aria-describedby="phone-error" autocomplete="tel" id="phone" inputmode="tel" name="phone" placeholder="+7 (___) ___-__-__" required="" type="tel"/>
+<span class="field__err" id="phone-error">Введите корректный номер телефона</span>
+</div>
+<div class="field">
+<label for="object-type">Тип объекта</label>
+<select id="object-type" name="object_type">
+<option value="">Выберите тип объекта</option>
+<option>Бизнес-центр</option><option>Магазин / ТЦ</option><option>Склад / терминал</option><option>Стройплощадка</option><option>Загородный дом</option><option>Мероприятие</option><option>АЗС / автосалон</option><option>Банк / офис</option><option>Другое</option>
+</select>
+</div>
+<label class="check">
+<input aria-describedby="consent-error" id="consent" required="" type="checkbox"/>
+<span>Согласен на обработку данных для ответа на заявку</span>
+</label>
+<span class="field__err consent-error" id="consent-error">Подтвердите согласие</span>
+<button class="btn btn--primary btn--block" type="submit">Подготовить заявку</button>
+<p class="form-note">До отправки в MAX данные остаются на вашем устройстве.</p>
+</div>
+<div aria-labelledby="draft-title" class="form-success" tabindex="-1">
+<div class="form-success__icon">
+<svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>
+</div>
+<h3 id="draft-title">Черновик заявки готов</h3>
+<p>Заявка ещё не отправлена. Найдите компанию в MAX по номеру +7 979 01 01 772 и отправьте ей текст ниже.</p>
+<textarea id="message" aria-label="Текст заявки" rows="6"></textarea>
+<div class="draft-actions">
+<button type="button" class="btn btn--primary btn--block" id="open-draft">Скопировать заявку</button>
+<a class="btn btn--ghost btn--block" href="https://web.max.ru/" target="_blank" rel="noopener noreferrer">Открыть MAX в браузере ↗</a>
+<button class="btn btn--ghost btn--block" id="edit-draft" type="button">Вернуться к заявке</button>
+<button class="draft-reset" id="send-again" type="button">Заполнить новую заявку</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer__grid">
+<div class="footer__brand">
+<a aria-label="Альфа Охрана Групп — наверх" class="logo" href="#top">
+<img alt="" class="logo__img" height="60" src="logo.webp" width="60"/>
+</a>
+<p>Профессиональная охрана объектов в Крыму. Лицензированная частная охранная организация.</p>
+</div>
+<div class="footer__col footer__nav">
+<h4>Задачи</h4>
+<a href="#physical">Охрана на объекте</a>
+<a href="#monitoring">Контроль доступа</a>
+<a href="#response">Реагирование на тревогу</a>
+<a href="#video">Мероприятия</a>
+</div>
+<div class="footer__col footer__nav">
+<h4>Компания</h4>
+<a href="#advantages">О компании</a>
+<a href="#process">Как работаем</a>
+<a href="#objects">Объекты</a>
+<a href="#gallery">Галерея</a>
+<a href="#contact">Контакты</a>
+</div>
+<div class="footer__col">
+<h4>Контакты</h4>
+<a href="tel:+79790101772">+7 979 01 01 772</a>
+<div class="footer__contact">MAX по этому номеру</div><a href="#advantages">Лицензия и реквизиты</a><div class="footer__contact">Симферополь</div>
+</div>
+</div>
+<div class="footer__bottom">
+<span>© 2026 «Альфа Охрана Групп». Все права защищены.</span>
+<span class="footer__tagline">Лицензия № Л056-00106-91/08172933</span>
+</div>
+</div>
+</footer>
+<script>
+(() => {
+  'use strict';
+
+  const header = document.querySelector('#header');
+  const burger = document.querySelector('#burger');
+  const nav = document.querySelector('#nav');
+  const narrowScreen = window.matchMedia('(max-width: 64rem)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let scrollFrame = 0;
+
+  function updateScrollState() {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+    header.classList.toggle('is-scrolled', window.scrollY > 10);
+    header.style.setProperty('--scroll-progress', progress);
+    scrollFrame = 0;
+  }
+
+  updateScrollState();
+  window.addEventListener('scroll', () => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollState);
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollState);
+  window.addEventListener('load', updateScrollState);
+
+  function showMenu(open) {
+    nav.classList.toggle('open', open);
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    document.body.classList.toggle('no-scroll', open);
+  }
+
+  header.classList.add('menu-enabled');
+  burger.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    showMenu(open);
+    if (open) nav.querySelector('a').focus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      showMenu(false);
+      burger.focus();
+    }
+  });
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) showMenu(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (!header.contains(event.target) || event.target.closest('.logo')) showMenu(false);
+  });
+  narrowScreen.addEventListener('change', () => showMenu(false));
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!nav.classList.contains('open')) return;
+      showMenu(false);
+      const target = link.hash && document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      } else {
+        burger.focus();
+      }
+    });
+  });
+
+  document.querySelectorAll('.cards .card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      if (reduceMotion.matches || !finePointer.matches || event.pointerType !== 'mouse') return;
+      const frame = card.getBoundingClientRect();
+      card.style.setProperty('--light-x', (event.clientX - frame.left) + 'px');
+      card.style.setProperty('--light-y', (event.clientY - frame.top) + 'px');
+    }, { passive: true });
+  });
+
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    document.querySelectorAll('[data-stagger]').forEach((group) => {
+      Array.from(group.children).forEach((child, index) => {
+        child.classList.add('reveal');
+        child.style.setProperty('--entry-delay', Math.min(index * 78, 260) + 'ms');
+      });
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      });
+    });
+
+    document.querySelectorAll('.hero .reveal').forEach((element) => {
+      element.style.setProperty('--entry-delay', (element.dataset.delay || '0') + 'ms');
+    });
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+  }
+
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+  const form = document.querySelector('#lead-form');
+  const nameInput = document.querySelector('#name');
+  const phone = document.querySelector('#phone');
+  const consent = document.querySelector('#consent');
+  const objectType = document.querySelector('#object-type');
+  const openDraft = document.querySelector('#open-draft');
+  const draft = form.querySelector('.form-success');
+  const message = document.querySelector('#message');
+  const copyNumber = document.querySelector('.copy-number');
+  const guide = document.querySelector('.max-guide');
+  async function copyText(button,text) {
+    const original = button.dataset.original || button.textContent;
+    button.dataset.original = original;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Скопировано';
+    } catch {
+      if (button === openDraft) { message.focus(); message.select(); button.textContent = 'Скопируйте выделенный текст'; }
+      else button.textContent = '+79790101772';
+    }
+    clearTimeout(button.timer);
+    button.timer = setTimeout(()=>button.textContent=original,3000);
+  }
+  copyNumber.addEventListener('click',()=>{guide.open=true;copyText(copyNumber,'+79790101772')});
+  openDraft.addEventListener('click',()=>copyText(openDraft,message.value));
+  document.querySelectorAll('.objects .object').forEach((el,i)=>el.addEventListener('click',()=>{
+    objectType.selectedIndex=i+1; form.classList.remove('is-ready');
+  }));
+  const topics = document.querySelectorAll('.cards .card');
+  topics.forEach(card=>{
+    const button=document.createElement('button');
+    button.type='button';button.className='topic';button.textContent='Выбрать';
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-label',card.querySelector('h3').textContent);
+    button.onclick=()=>{
+      const active=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(active));button.textContent=active?'Выбрано ✓':'Выбрать';
+      card.classList.toggle('picked',active);form.classList.remove('is-ready');
+      const selected=document.querySelectorAll('.picked h3');
+      document.querySelector('.cards + .section-action p').textContent=selected.length?'В заявке: '+Array.from(selected,h=>h.textContent).join(', '):'Выберите задачи для заявки или обсудите их по телефону.';
+    };
+    card.append(button);
+  });
+
+  form.hidden = false;
+
+  phone.addEventListener('input', () => {
+    let digits = phone.value.replace(/\D/g, '');
+    if (digits && !/^[78]/.test(digits)) {
+      digits = '7' + digits;
+    } else if (digits.startsWith('8')) {
+      digits = '7' + digits.slice(1);
+    }
+
+    const number = digits.slice(1, 11);
+    let formatted = digits ? '+7' : '';
+    if (number.length > 0) formatted += ' (' + number.slice(0, 3);
+    if (number.length > 3) formatted += ') ' + number.slice(3, 6);
+    if (number.length > 6) formatted += '-' + number.slice(6, 8);
+    if (number.length > 8) formatted += '-' + number.slice(8, 10);
+    if (phone.value !== formatted) phone.value = formatted;
+  });
+
+  function setError(input, invalid) {
+    input.closest('.field, .check').classList.toggle('error', invalid);
+    if (invalid) {
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  const fields = [nameInput, phone, consent];
+  fields.forEach((input) => {
+    input.addEventListener('input', () => setError(input, false));
+  });
+  form.addEventListener('animationend', () => form.classList.remove('shake'));
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const errors = [
+      nameInput.value.trim().length < 2,
+      phone.value.replace(/\D/g, '').length !== 11,
+      !consent.checked
+    ];
+    fields.forEach((input, index) => setError(input, errors[index]));
+    const firstError = errors.indexOf(true);
+    if (firstError !== -1) {
+      form.classList.add('shake');
+      fields[firstError].focus();
+      return;
+    }
+
+    form.classList.remove('shake');
+    const lines = [
+      'Здравствуйте! Прошу рассчитать стоимость охраны.',
+      '',
+      'Имя: ' + nameInput.value.trim(),
+      'Телефон: ' + phone.value
+    ];
+    if (objectType.value) lines.push('Тип объекта: ' + objectType.value);
+
+    const topicsChosen=Array.from(document.querySelectorAll('.picked h3'),h=>h.textContent);
+    if(topicsChosen.length)lines.push('Интересует: '+topicsChosen.join(', '));
+    message.value=lines.join('\n');
+    form.classList.add('is-ready');
+    draft.focus();
+  });
+
+  function returnToForm(reset) {
+    form.classList.remove('is-ready');
+    message.value=''; if(reset)document.querySelectorAll('.picked .topic').forEach(b=>b.click());
+    if (reset) form.reset();
+    nameInput.focus();
+  }
+
+  document.querySelector('#edit-draft').addEventListener('click', () => returnToForm(false));
+  document.querySelector('#send-again').addEventListener('click', () => returnToForm(true));
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const gallery = document.querySelector('#gallery');
+  const viewer = gallery.querySelector('.gallery-viewer');
+  if (typeof viewer.showModal !== 'function') return;
+
+  const tiles = Array.from(gallery.querySelectorAll('.gallery-tile'));
+  const image = viewer.querySelector('.gallery-viewer__image');
+  const caption = viewer.querySelector('.gallery-viewer__caption');
+  let current = 0;
+  let opener = null;
+  let touchStart = null;
+
+  function show(index) {
+    current = (index + tiles.length) % tiles.length;
+    const tile = tiles[current];
+    const thumbnail = tile.querySelector('img');
+    image.alt = thumbnail.alt;
+    image.src = thumbnail.src;
+    const label = tile.querySelector('.gallery-tile__caption').textContent;
+    caption.textContent = label + ' · ' + (current + 1) + ' из ' + tiles.length;
+  }
+
+  tiles.forEach((tile, index) => {
+    tile.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+      event.preventDefault();
+      opener = tile;
+      show(index);
+      viewer.showModal();
+    });
+  });
+
+  viewer.querySelector('[data-previous]').addEventListener('click', () => show(current - 1));
+  viewer.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
+  image.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && event.isPrimary) {
+      touchStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  });
+  image.addEventListener('pointercancel', (event) => {
+    if (touchStart?.id === event.pointerId) touchStart = null;
+  });
+  image.addEventListener('pointerup', (event) => {
+    if (touchStart?.id !== event.pointerId) return;
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    opener?.focus();
+    opener = null;
+    touchStart = null;
+  });
+})();
+</script>
+<!-- Font notices
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Noto
+Upstream-Contact: https://github.com/googlei18n/noto-fonts/issues
+ http://groups.google.com/group/noto-font
+Source: https://github.com/googlei18n/noto-fonts
+
+Files: *
+Copyright:
+  2010,2012-2020, Google Inc.
+  2015-2020, Google LLC.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+Files:
+ debian/*
+Copyright:
+  2013-2020, Jonas Smedegaard <dr@jones.dk>
+  2020, Purism, SPC
+  2013, Vasudev Kamath <kamathvasudev@gmail.com>
+License-Grant:
+ This program is free software;
+ you can redistribute it and/or modify it
+ under the terms of the GNU General Public License
+ as published by the Free Software Foundation;
+ either version 3, or (at your option) any later version.
+License: GPL-3+
+
+Files:
+ debian/NotoMono/NotoMono-Regular.ttf
+Copyright:
+  2007, Google Inc.
+License-Grant:
+ This Font Software is licensed under the SIL Open Font License,
+ Version 1.1.
+License: OFL-1.1
+
+License: OFL-1.1
+ PREAMBLE
+ .
+ The goals of the Open Font License (OFL) are to stimulate
+ worldwide development of collaborative font projects,
+ to support the font creation efforts
+ of academic and linguistic communities,
+ and to provide a free and open framework
+ in which fonts may be shared and improved
+ in partnership with others.
+ .
+ The OFL allows the licensed fonts to be used, studied,
+ modified and redistributed freely
+ as long as they are not sold by themselves.
+ The fonts, including any derivative works,
+ can be bundled, embedded,
+ redistributed and/or sold with any software
+ provided that any reserved names are not used
+ by derivative works.
+ The fonts and derivatives, however,
+ cannot be released under any other type of license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the fonts or their derivatives.
+ .
+ DEFINITIONS
+ .
+ "Font Software" refers to the set of files
+ released by the Copyright Holder(s) under this license
+ and clearly marked as such.
+ This may include source files, build scripts and documentation.
+ .
+ "Reserved Font Name" refers to any names specified as such
+ after the copyright statement(s).
+ .
+ "Original Version" refers to the collection
+ of Font Software components
+ as distributed by the Copyright Holder(s).
+ .
+ "Modified Version" refers to any derivative
+ made by adding to, deleting, or substituting --
+ in part or in whole --
+ any of the components of the Original Version,
+ by changing formats
+ or by porting the Font Software to a new environment.
+ .
+ "Author" refers to any designer, engineer, programmer,
+ technical writer or other person
+ who contributed to the Font Software.
+ .
+ PERMISSION & CONDITIONS
+ .
+ Permission is hereby granted, free of charge,
+ to any person obtaining a copy of the Font Software,
+ to use, study, copy, merge, embed, modify, redistribute,
+ and sell modified and unmodified copies of the Font Software,
+ subject to the following conditions:
+ .
+ 1) Neither the Font Software nor any of its individual components,
+ in Original or Modified Versions,
+ may be sold by itself.
+ .
+ 2) Original or Modified Versions of the Font Software
+ may be bundled, redistributed and/or sold with any software,
+ provided that each copy contains the above copyright notice
+ and this license.
+ These can be included either as stand-alone text files,
+ human-readable headers or in the appropriate
+ machine-readable metadata fields within text or binary files
+ as long as those fields can be easily viewed by the user.
+ .
+ 3) No Modified Version of the Font Software may use
+ the Reserved Font Name(s)
+ unless explicit written permission is granted
+ by the corresponding Copyright Holder.
+ This restriction only applies to the primary font name
+ as presented to the users.
+ .
+ 4) The name(s) of the Copyright Holder(s)
+ or the Author(s) of the Font Software
+ shall not be used to promote,
+ endorse or advertise any Modified Version,
+ except to acknowledge the contribution(s)
+ of the Copyright Holder(s) and the Author(s)
+ or with their explicit written permission.
+ .
+ 5) The Font Software,
+ modified or unmodified, in part or in whole,
+ must be distributed entirely under this license,
+ and must not be distributed under any other license.
+ The requirement for fonts to remain under this license
+ does not apply to any document
+ created using the Font Software.
+ .
+ TERMINATION
+ .
+ This license becomes null and void
+ if any of the above conditions are not met.
+ .
+ DISCLAIMER
+ .
+ THE FONT SOFTWARE IS PROVIDED "AS IS",
+ WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+ INCLUDING BUT NOT LIMITED TO
+ ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+ OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT.
+ IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+ FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ INCLUDING ANY GENERAL, SPECIAL, INDIRECT,
+ INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ ARISING FROM, OUT OF THE USE OR INABILITY TO USE
+ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
+
+License: GPL-3+
+License-Reference: /usr/share/common-licenses/GPL-3
+-->
+</body>
+</html>
